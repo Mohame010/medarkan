@@ -34,7 +34,7 @@ workflows:
         script: |
           set -e
 
-          BUILD_NUMBER=1
+          BUILD_NUMBER=2
 
           echo "Building Medarkan - Build $BUILD_NUMBER"
 

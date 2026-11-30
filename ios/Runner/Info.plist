@@ -1,96 +1,105 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-    <dict>
+<dict>
 
-        <!-- App Information -->
-        <key>CFBundleDevelopmentRegion</key>
-        <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <!-- App Information -->
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
 
-        <key>CFBundleDisplayName</key>
-        <string>Medarkan</string>
+    <key>CFBundleDisplayName</key>
+    <string>Medarkan</string>
 
-        <key>CFBundleExecutable</key>
-        <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
 
-        <key>CFBundleIdentifier</key>
-        <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 
-        <key>CFBundleInfoDictionaryVersion</key>
-        <string>6.0</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
 
-        <key>CFBundleName</key>
-        <string>medarkan</string>
+    <key>CFBundleName</key>
+    <string>medarkan</string>
 
-        <key>CFBundlePackageType</key>
-        <string>APPL</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
 
-        <key>CFBundleShortVersionString</key>
-        <string>$(FLUTTER_BUILD_NAME)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(FLUTTER_BUILD_NAME)</string>
 
-        <key>CFBundleSignature</key>
-        <string>????</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
 
-        <key>CFBundleVersion</key>
-        <string>$(FLUTTER_BUILD_NUMBER)</string>
+    <key>CFBundleVersion</key>
+    <string>$(FLUTTER_BUILD_NUMBER)</string>
 
-        <key>LSRequiresIPhoneOS</key>
-        <true/>
+    <!-- iOS Requirements -->
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
 
-        <!-- App Query Schemes -->
-        <key>LSApplicationQueriesSchemes</key>
-        <array>
-            <string>cydia</string>
-            <string>sileo</string>
-            <string>zbra</string>
-            <string>filza</string>
-            <string>undecimus</string>
-            <string>activator</string>
-        </array>
+    <!-- App Query Schemes -->
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>cydia</string>
+        <string>sileo</string>
+        <string>zbra</string>
+        <string>filza</string>
+        <string>undecimus</string>
+        <string>activator</string>
+    </array>
 
-        <!-- Permissions -->
-        <key>NSCameraUsageDescription</key>
-        <string>Medarkan needs the camera to capture verification and consultation documents.</string>
+    <!-- Permissions -->
+    <key>NSCameraUsageDescription</key>
+    <string>Medarkan needs the camera to capture verification and consultation documents.</string>
 
-        <key>NSPhotoLibraryUsageDescription</key>
-        <string>Medarkan needs photo library access so you can attach consultation and verification documents.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Medarkan needs photo library access so you can attach consultation and verification documents.</string>
 
-        <key>NSLocationWhenInUseUsageDescription</key>
-        <string>Medarkan uses your location while the app is open to set the pharmacy location for job distance estimates.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Medarkan uses your location while the app is open to set the pharmacy location for job distance estimates.</string>
 
-        <!-- Launch Screen -->
-        <key>UILaunchStoryboardName</key>
-        <string>LaunchScreen</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Medarkan uses location to set the pharmacy location for job distance estimates. Location is used only when you access this feature.</string>
 
-        <key>UIMainStoryboardFile</key>
-        <string>Main</string>
+    <!-- Launch Screen -->
+    <key>UILaunchStoryboardName</key>
+    <string>LaunchScreen</string>
 
-        <!-- Orientation -->
-        <key>UISupportedInterfaceOrientations</key>
-        <array>
-            <string>UIInterfaceOrientationPortrait</string>
-            <string>UIInterfaceOrientationLandscapeLeft</string>
-            <string>UIInterfaceOrientationLandscapeRight</string>
-        </array>
+    <key>UIMainStoryboardFile</key>
+    <string>Main</string>
 
-        <key>UISupportedInterfaceOrientations~ipad</key>
-        <array>
-            <string>UIInterfaceOrientationPortrait</string>
-            <string>UIInterfaceOrientationPortraitUpsideDown</string>
-            <string>UIInterfaceOrientationLandscapeLeft</string>
-            <string>UIInterfaceOrientationLandscapeRight</string>
-        </array>
+    <!-- Orientation -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
 
-        <!-- Performance -->
-        <key>CADisableMinimumFrameDurationOnPhone</key>
-        <true/>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
 
-        <key>UIApplicationSupportsIndirectInputEvents</key>
-        <true/>
+    <!-- Performance -->
+    <key>CADisableMinimumFrameDurationOnPhone</key>
+    <true/>
 
-        <!-- Status Bar -->
-        <key>UIStatusBarHidden</key>
-        <false/>
+    <key>UIApplicationSupportsIndirectInputEvents</key>
+    <true/>
 
-    </dict>
+    <!-- Status Bar -->
+    <key>UIStatusBarHidden</key>
+    <false/>
+
+    <!-- Encryption Declaration -->
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
+
+</dict>
 </plist>
