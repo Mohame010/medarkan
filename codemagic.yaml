@@ -1,0 +1,53 @@
+
+workflows:
+  medarkan-testflight:
+    name: Medarkan - TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+
+    integrations:
+      app_store_connect: HAIBA-Codemagic
+
+    environment:
+      flutter: stable
+      xcode: 27.2
+      cocoapods: default
+
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.medarkan.app
+
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+
+      - name: Install CocoaPods
+        script: |
+          cd ios
+          pod install
+          cd ..
+
+      - name: Configure iOS signing
+        script: xcode-project use-profiles
+
+      - name: Build Medarkan IPA
+        script: |
+          set -e
+
+          BUILD_NUMBER=1
+
+          echo "Building Medarkan - Build $BUILD_NUMBER"
+
+          flutter build ipa --release \
+            --build-number="$BUILD_NUMBER" \
+            --export-options-plist="$HOME/export_options.plist"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
