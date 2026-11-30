@@ -1,0 +1,29 @@
+# Cron invokes this function without a user JWT; the handler checks x-purge-secret.
+[functions.purge-verification-files]
+verify_jwt = false
+
+# Cron invokes this function without a user JWT; the handler checks x-push-secret.
+[functions.send-push-notifications]
+verify_jwt = false
+
+# The handler validates a user access token with Auth, checks a live recent
+# session, and derives the deletion target only from that validated identity.
+[functions.delete-account]
+verify_jwt = false
+
+# Fawaterak cannot send a Supabase JWT. The handler authenticates every webhook
+# with the provider HMAC signature before confirming an online payment.
+[functions.fawaterak-webhook]
+verify_jwt = false
+
+# OTP requests happen before the user has a session. The handler validates the
+# exact request shape and enforces the authoritative database rate limit.
+[functions.send-email-otp]
+verify_jwt = false
+
+# Phone OTP is requested and verified before a session exists.
+[functions.sent-otp]
+verify_jwt = false
+
+[functions.verify-otp]
+verify_jwt = false

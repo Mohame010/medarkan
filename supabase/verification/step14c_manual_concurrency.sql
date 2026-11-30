@@ -1,0 +1,21 @@
+-- Step 14c two-session checks. Use disposable users and ROLLBACK both sessions.
+--
+-- A. Competing selection
+-- 1. Arrange one open request with two submitted proposals.
+-- 2. Session A: begin; set the owner's authenticated JWT; call
+--      select public.choose_legal_proposal('<proposal-a>');
+--    Keep the transaction open.
+-- 3. Session B: begin; set the same owner JWT; call
+--      select public.choose_legal_proposal('<proposal-b>');
+-- 4. Commit A. B must unblock with request_not_open. Verify exactly one chosen,
+--    every other submitted proposal rejected, and one matched audit row.
+--
+-- B. Last free proposal slot
+-- 1. Arrange one consultant with exactly two free proposals inside seven days
+--    and two different open public requests.
+-- 2. Session A and B use that consultant JWT and concurrently call
+--      select public.submit_legal_proposal(...);
+-- 3. Commit A. B must serialize on profiles and use a subscription capacity
+--    row, or raise quota_exhausted when none exists. It must never create a
+--    fourth free proposal. Roll back both sessions after inspection.
+

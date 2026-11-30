@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "830752559711",
+    "project_id": "medarkan",
+    "storage_bucket": "medarkan.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:830752559711:android:69074cea626785987741ea",
+        "android_client_info": {
+          "package_name": "com.medarkan.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCe6B92M5RTloEnpzdJDtJoNoSuv9Jk4J8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:830752559711:android:d62523d0995164d97741ea",
+        "android_client_info": {
+          "package_name": "com.medarkan.app.admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCe6B92M5RTloEnpzdJDtJoNoSuv9Jk4J8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
