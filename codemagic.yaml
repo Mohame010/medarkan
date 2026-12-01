@@ -69,7 +69,7 @@ workflows:
         script: |
           set -e
 
-          BUILD_NUMBER=3
+          BUILD_NUMBER=4
 
           echo "Building Medarkan Shorebird Release $BUILD_NUMBER"
 
