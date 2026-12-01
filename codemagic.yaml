@@ -1,7 +1,7 @@
 
 workflows:
   medarkan-testflight:
-    name: Medarkan - TestFlight
+    name: Medarkan - Shorebird Release iOS
     instance_type: mac_mini_m2
     max_build_duration: 90
 
@@ -15,31 +15,45 @@ workflows:
 
       groups:
         - appp
+        - shorebird
 
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.medarkan.app
 
     scripts:
-      - name: Get Flutter packages
+      - name: Install Shorebird
         script: |
-          flutter pub get
+          set -e
+          curl -fsSL https://shorebird.dev/install.sh | bash
+          echo 'PATH=$HOME/.shorebird/bin:$PATH' >> $CM_ENV
+          export PATH="$HOME/.shorebird/bin:$PATH"
 
-      - name: Verify Supabase configuration
+      - name: Verify configuration
         script: |
           set -e
 
-          if [ -z "$SUPABASE_URL" ]; then
-            echo "ERROR: SUPABASE_URL is missing!"
+          test -n "$SHOREBIRD_TOKEN" || {
+            echo "ERROR: SHOREBIRD_TOKEN is missing"
             exit 1
-          fi
+          }
 
-          if [ -z "$SUPABASE_ANON_KEY" ]; then
-            echo "ERROR: SUPABASE_ANON_KEY is missing!"
+          test -n "$SUPABASE_URL" || {
+            echo "ERROR: SUPABASE_URL is missing"
             exit 1
-          fi
+          }
 
-          echo "Supabase configuration found successfully."
+          test -n "$SUPABASE_ANON_KEY" || {
+            echo "ERROR: SUPABASE_ANON_KEY is missing"
+            exit 1
+          }
+
+          echo "All required environment variables are configured."
+          shorebird doctor
+
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
 
       - name: Install CocoaPods
         script: |
@@ -51,15 +65,15 @@ workflows:
         script: |
           xcode-project use-profiles
 
-      - name: Build Medarkan IPA
+      - name: Shorebird Release iOS
         script: |
           set -e
 
           BUILD_NUMBER=3
 
-          echo "Building Medarkan - Build $BUILD_NUMBER"
+          echo "Building Medarkan Shorebird Release $BUILD_NUMBER"
 
-          flutter build ipa --release \
+          shorebird release ios \
             --build-number="$BUILD_NUMBER" \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
             --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
