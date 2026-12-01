@@ -14,7 +14,7 @@ workflows:
       cocoapods: default
 
       groups:
-        - app
+        - appp
 
       ios_signing:
         distribution_type: app_store
