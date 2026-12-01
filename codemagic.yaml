@@ -13,13 +13,33 @@ workflows:
       xcode: 27.2
       cocoapods: default
 
+      groups:
+        - app
+
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.medarkan.app
 
     scripts:
       - name: Get Flutter packages
-        script: flutter pub get
+        script: |
+          flutter pub get
+
+      - name: Verify Supabase configuration
+        script: |
+          set -e
+
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "ERROR: SUPABASE_URL is missing!"
+            exit 1
+          fi
+
+          if [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "ERROR: SUPABASE_ANON_KEY is missing!"
+            exit 1
+          fi
+
+          echo "Supabase configuration found successfully."
 
       - name: Install CocoaPods
         script: |
@@ -28,18 +48,21 @@ workflows:
           cd ..
 
       - name: Configure iOS signing
-        script: xcode-project use-profiles
+        script: |
+          xcode-project use-profiles
 
       - name: Build Medarkan IPA
         script: |
           set -e
 
-          BUILD_NUMBER=2
+          BUILD_NUMBER=3
 
           echo "Building Medarkan - Build $BUILD_NUMBER"
 
           flutter build ipa --release \
             --build-number="$BUILD_NUMBER" \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
             --export-options-plist="$HOME/export_options.plist"
 
     artifacts:
