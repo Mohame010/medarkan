@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medarkan/core/error/failures.dart';
+import 'package:medarkan/core/error/api_result.dart';
 import 'package:medarkan/features/applications/domain/entities/application_entities.dart';
 import 'package:medarkan/features/applications/domain/usecases/applications_use_case.dart';
 import 'package:medarkan/features/applications/presentation/cubit/my_applications_cubit.dart';
@@ -72,6 +73,9 @@ class OwnerApplicationsCubit extends Cubit<OwnerApplicationsState> {
 
   final String jobId;
   final ApplicationsUseCase _applications;
+
+  Future<ApiResult<String?>> ownerCv(String applicationId) =>
+      _applications.ownerCv(applicationId);
 
   Future<void> load() async {
     emit(

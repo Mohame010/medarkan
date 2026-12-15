@@ -104,10 +104,7 @@ class PharmacistRegistrationCubit extends Cubit<PharmacistRegistrationState> {
   }
 
   /// Validates all fields and emits errors. Returns true if valid.
-  bool validateFields({
-    required String fullName,
-    required String rawPhone,
-  }) {
+  bool validateFields({required String fullName, required String rawPhone}) {
     final trimmedName = fullName.trim();
     final normalizedPhone = PhoneNormalizer.normalize(rawPhone);
 
@@ -141,7 +138,8 @@ class PharmacistRegistrationCubit extends Cubit<PharmacistRegistrationState> {
       yearErr = 'validationYearInvalid';
     }
 
-    final hasErrors = nameErr != null ||
+    final hasErrors =
+        nameErr != null ||
         phoneErr != null ||
         govErr != null ||
         uniErr != null ||
@@ -165,6 +163,7 @@ class PharmacistRegistrationCubit extends Cubit<PharmacistRegistrationState> {
     required String rawPhone,
     String? email,
     RegistrationOtpMethod otpMethod = RegistrationOtpMethod.phone,
+    String? password,
   }) async {
     final trimmedName = fullName.trim();
     final normalizedPhone = PhoneNormalizer.normalize(rawPhone);
@@ -237,6 +236,7 @@ class PharmacistRegistrationCubit extends Cubit<PharmacistRegistrationState> {
       graduationYear: state.selectedGraduationYear!,
       email: email?.trim().toLowerCase(),
       otpMethod: otpMethod,
+      password: password,
     );
 
     final result = await _prepareRegistrationUseCase(draft);

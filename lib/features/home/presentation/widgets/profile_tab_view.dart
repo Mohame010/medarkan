@@ -65,7 +65,17 @@ class ProfileTabView extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xxl),
           const ProfilePlanSummaryCard(),
-          const SizedBox(height: AppSpacing.xxl),
+          // if (homeState.roles.contains('pharmacist') ||
+          //     homeState.isPharmacyOwner) ...[
+          //   const SizedBox(height: AppSpacing.md),
+          //   HomeActionCard(
+          //     icon: Icons.support_agent_outlined,
+          //     title: l10n.careerTitle,
+          //     subtitle: l10n.careerCreate,
+          //     onTap: () => context.push(AppRoutes.careerConsultations),
+          //   ),
+          // ],
+          // const SizedBox(height: AppSpacing.xxl),
           if (localeCubit != null && themeCubit != null) ...[
             ProfilePreferencesCard(
               localeCubit: localeCubit,

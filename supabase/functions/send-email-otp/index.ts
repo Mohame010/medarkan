@@ -117,8 +117,32 @@ async function reserve(
   };
 }
 
-Deno.serve((request) =>
-  handleSendEmailOtpRequest(request, createOps, (category) => {
+Deno.serve(async (request) => {
+  if (request.method !== 'OPTIONS') {
+    try {
+      const url = Deno.env.get('SUPABASE_URL');
+      if (!url) throw new Error('missing_url');
+      const admin = createClient(url, secretKey(), {
+        auth: { persistSession: false },
+      });
+      const { data, error } = await admin.from('app_config')
+        .select('value_en').eq('key', 'otp_email_enabled').maybeSingle();
+      if (error || data?.value_en !== 'true') {
+        return new Response(JSON.stringify({ status: 'email_service_unavailable' }), {
+          status: 503,
+          headers: { 'content-type': 'application/json',
+            'access-control-allow-origin': '*' },
+        });
+      }
+    } catch {
+      return new Response(JSON.stringify({ status: 'email_service_unavailable' }), {
+        status: 503,
+        headers: { 'content-type': 'application/json',
+          'access-control-allow-origin': '*' },
+      });
+    }
+  }
+  return handleSendEmailOtpRequest(request, createOps, (category) => {
     console.error(`[send-email-otp] ${category}`);
-  })
-);
+  });
+});

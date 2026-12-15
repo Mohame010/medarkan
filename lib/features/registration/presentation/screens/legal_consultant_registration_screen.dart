@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:medarkan/core/l10n/l10n.dart';
 import 'package:medarkan/core/router/app_routes.dart';
 import 'package:medarkan/core/utils/phone_normalizer.dart';
+import 'package:medarkan/core/utils/password_policy.dart';
+import 'package:medarkan/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:medarkan/core/widgets/app_button.dart';
 import 'package:medarkan/core/widgets/app_snack_bar.dart';
 import 'package:medarkan/core/widgets/screen_wrapper.dart';
@@ -15,6 +17,7 @@ import 'package:medarkan/features/registration/presentation/cubit/pharmacist_reg
 import 'package:medarkan/features/registration/presentation/utils/legal_registration_l10n.dart';
 import 'package:medarkan/features/registration/presentation/widgets/legal_consultant_form_fields.dart';
 import 'package:medarkan/features/registration/presentation/widgets/registration_otp_method_sheet.dart';
+import 'package:medarkan/features/registration/presentation/widgets/registration_password_fields.dart';
 
 class LegalConsultantRegistrationScreen extends StatefulWidget {
   const LegalConsultantRegistrationScreen({super.key});
@@ -33,6 +36,9 @@ class _LegalConsultantRegistrationScreenState
   final _barNumber = TextEditingController();
   final _bio = TextEditingController();
   final _rate = TextEditingController();
+  final _password = TextEditingController();
+  final _confirmPassword = TextEditingController();
+  bool _passwordError = false;
   late final Map<String, GlobalKey> _fieldKeys = {
     'name': GlobalKey(),
     'phone': GlobalKey(),
@@ -60,7 +66,17 @@ class _LegalConsultantRegistrationScreenState
   void _refreshCounter() => setState(() {});
 
   Future<void> _submit(LegalConsultantRegistrationCubit cubit) async {
-    final method = await showRegistrationOtpMethodSheet(context);
+    if (!PasswordPolicy.isValid(_password.text) ||
+        _password.text != _confirmPassword.text) {
+      setState(() => _passwordError = true);
+      return;
+    }
+    setState(() => _passwordError = false);
+    final method = await showRegistrationOtpMethodSheet(
+      context,
+      password: _password.text,
+      confirmation: _confirmPassword.text,
+    );
     if (!mounted || method == null) return;
     final email = _email.text.trim().toLowerCase();
     if (method == RegistrationOtpMethod.email && email.isEmpty) {
@@ -77,6 +93,7 @@ class _LegalConsultantRegistrationScreenState
       hourlyRateEgp: _rate.text,
       email: email.isEmpty ? null : email,
       otpMethod: method,
+      password: _password.text,
     );
     if (!mounted || isValid) return;
 
@@ -125,6 +142,8 @@ class _LegalConsultantRegistrationScreenState
     _barNumber.dispose();
     _bio.dispose();
     _rate.dispose();
+    _password.dispose();
+    _confirmPassword.dispose();
     super.dispose();
   }
 
@@ -154,6 +173,12 @@ class _LegalConsultantRegistrationScreenState
     >(
       listener: (context, state) {
         if (state.status == RegistrationFormStatus.success) {
+          if (_otpMethod == RegistrationOtpMethod.none) {
+            context.read<AuthCubit>().refreshRoles().then((_) {
+              if (context.mounted) context.go(AppRoutes.home);
+            });
+            return;
+          }
           final email = _email.text.trim().toLowerCase();
           if (_otpMethod == RegistrationOtpMethod.email && email.isNotEmpty) {
             context.push(
@@ -194,20 +219,29 @@ class _LegalConsultantRegistrationScreenState
               isLoading: state.isLoading,
               onPressed: state.isLoading ? null : () => _submit(cubit),
             ),
-            child: LegalConsultantFormFields(
-              state: state,
-              cubit: cubit,
-              nameController: _name,
-              phoneController: _phone,
-              emailController: _email,
-              emailFocusNode: _emailFocusNode,
-              barNumberController: _barNumber,
-              bioController: _bio,
-              rateController: _rate,
-              fieldKeys: _fieldKeys,
-              highlightedField: _highlightedField,
-              resolveError: _error,
-              gradeLabel: _gradeLabel,
+            child: Column(
+              children: [
+                LegalConsultantFormFields(
+                  state: state,
+                  cubit: cubit,
+                  nameController: _name,
+                  phoneController: _phone,
+                  emailController: _email,
+                  emailFocusNode: _emailFocusNode,
+                  barNumberController: _barNumber,
+                  bioController: _bio,
+                  rateController: _rate,
+                  fieldKeys: _fieldKeys,
+                  highlightedField: _highlightedField,
+                  resolveError: _error,
+                  gradeLabel: _gradeLabel,
+                ),
+                RegistrationPasswordFields(
+                  password: _password,
+                  confirmPassword: _confirmPassword,
+                  invalid: _passwordError,
+                ),
+              ],
             ),
           ),
         );

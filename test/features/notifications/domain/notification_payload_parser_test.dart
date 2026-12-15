@@ -72,6 +72,13 @@ void main() {
     );
     expect(
       NotificationPayloadParser.parse({
+        ...base(NotificationEventTypes.legalRequestCompleted),
+        'request_id': requestId,
+      }),
+      isNotNull,
+    );
+    expect(
+      NotificationPayloadParser.parse({
         ...base(NotificationEventTypes.pharmacyVerificationDecided),
         'pharmacy_id': pharmacyId,
         'status': 'needs_resubmission',

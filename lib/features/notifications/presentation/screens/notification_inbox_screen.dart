@@ -11,7 +11,6 @@ import 'package:medarkan/core/widgets/app_state_view.dart';
 import 'package:medarkan/core/widgets/screen_wrapper.dart';
 import 'package:medarkan/features/notifications/presentation/cubit/notification_inbox_cubit.dart';
 import 'package:medarkan/features/notifications/presentation/cubit/notification_inbox_state.dart';
-import 'package:medarkan/features/notifications/presentation/cubit/unread_notifications_cubit.dart';
 import 'package:medarkan/features/notifications/presentation/utils/notification_l10n.dart';
 import 'package:medarkan/features/notifications/presentation/widgets/notification_card.dart';
 
@@ -145,7 +144,6 @@ class _NotificationInboxScreenState extends State<NotificationInboxScreen> {
                     notification: item,
                     onTap: () {
                       context.read<NotificationInboxCubit>().markRead(item.id);
-                      context.read<UnreadNotificationsCubit>().refresh();
                       final coordinator =
                           sl.isRegistered<NotificationTapCoordinator>()
                           ? sl<NotificationTapCoordinator>()

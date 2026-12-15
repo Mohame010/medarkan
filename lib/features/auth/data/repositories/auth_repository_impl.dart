@@ -6,6 +6,7 @@ import 'package:medarkan/features/auth/data/datasources/auth_remote_data_source.
 import 'package:medarkan/features/auth/data/datasources/otp_request_limiter.dart';
 import 'package:medarkan/features/auth/data/models/auth_user_model.dart';
 import 'package:medarkan/features/auth/domain/entities/auth_user.dart';
+import 'package:medarkan/features/auth/domain/entities/otp_availability.dart';
 import 'package:medarkan/features/auth/domain/repositories/auth_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthUser;
 
@@ -14,6 +15,124 @@ class AuthRepositoryImpl implements AuthRepository {
     : _remoteDataSource = remoteDataSource;
 
   final AuthRemoteDataSource _remoteDataSource;
+
+  @override
+  Future<ApiResult<OtpAvailability>> otpAvailability() async {
+    try {
+      final (whatsApp, email) = await _remoteDataSource.otpAvailability();
+      return ApiResult.success(
+        OtpAvailability(whatsApp: whatsApp, email: email),
+      );
+    } on SocketException catch (e) {
+      AppLogger.warning('Network failure on otpAvailability', error: e);
+      return const ApiResult.failure(NetworkFailure());
+    } catch (e, st) {
+      AppLogger.error(
+        'Unexpected error on otpAvailability',
+        tag: 'AuthRepository',
+        error: e,
+        stackTrace: st,
+      );
+      return const ApiResult.failure(UnknownFailure(code: 'unknown'));
+    }
+  }
+
+  @override
+  Future<ApiResult<AuthUser>> signInWithPassword({
+    required String identifier,
+    required String password,
+  }) async {
+    try {
+      final user = await _remoteDataSource.signInWithPassword(
+        identifier,
+        password,
+      );
+      return ApiResult.success(AuthUserModel.fromSupabase(user));
+    } on AuthException {
+      return const ApiResult.failure(
+        AuthFailure(
+          message: 'Invalid phone or email and password',
+          code: 'invalid_credentials',
+        ),
+      );
+    } on SocketException catch (e) {
+      AppLogger.warning('Network failure on signInWithPassword', error: e);
+      return const ApiResult.failure(NetworkFailure());
+    } catch (e, st) {
+      AppLogger.error(
+        'Unexpected error on signInWithPassword',
+        tag: 'AuthRepository',
+        error: e,
+        stackTrace: st,
+      );
+      return const ApiResult.failure(UnknownFailure(code: 'unknown'));
+    }
+  }
+
+  @override
+  Future<ApiResult<void>> updatePassword(String password) async {
+    try {
+      await _remoteDataSource.updatePassword(password);
+      return const ApiResult.success(null);
+    } on AuthException catch (e) {
+      AppLogger.warning('Password update failed', error: e);
+      return const ApiResult.failure(
+        AuthFailure(
+          message: 'Password update failed',
+          code: 'password_update_failed',
+        ),
+      );
+    } on SocketException catch (e) {
+      AppLogger.warning('Network failure on updatePassword', error: e);
+      return const ApiResult.failure(NetworkFailure());
+    } catch (e, st) {
+      AppLogger.error(
+        'Unexpected error on updatePassword',
+        tag: 'AuthRepository',
+        error: e,
+        stackTrace: st,
+      );
+      return const ApiResult.failure(UnknownFailure(code: 'unknown'));
+    }
+  }
+
+  @override
+  Future<ApiResult<AuthUser>> createWithoutOtp({
+    required String phone,
+    required String password,
+    String? email,
+  }) async {
+    try {
+      final user = await _remoteDataSource.createWithoutOtp(
+        phone,
+        password,
+        email,
+      );
+      return ApiResult.success(AuthUserModel.fromSupabase(user));
+    } on AuthException catch (error) {
+      AppLogger.warning(
+        'createWithoutOtp failed: code=${error.code}',
+        error: error,
+      );
+      return ApiResult.failure(
+        AuthFailure(
+          message: 'Registration failed',
+          code: error.code ?? 'registration_failed',
+        ),
+      );
+    } on SocketException catch (e) {
+      AppLogger.warning('Network failure on createWithoutOtp', error: e);
+      return const ApiResult.failure(NetworkFailure());
+    } catch (e, st) {
+      AppLogger.error(
+        'Unexpected error on createWithoutOtp',
+        tag: 'AuthRepository',
+        error: e,
+        stackTrace: st,
+      );
+      return const ApiResult.failure(UnknownFailure(code: 'unknown'));
+    }
+  }
 
   @override
   Future<ApiResult<void>> sendPhoneOtp({

@@ -10,6 +10,7 @@ sealed class RegistrationDraft extends Equatable {
     required this.role,
     this.email,
     this.otpMethod = RegistrationOtpMethod.phone,
+    this.password,
   });
 
   /// The normalized E.164 phone number this draft was created for.
@@ -17,6 +18,7 @@ sealed class RegistrationDraft extends Equatable {
   final UserRole role;
   final String? email;
   final RegistrationOtpMethod otpMethod;
+  final String? password;
 }
 
 final class PractitionerDraft extends RegistrationDraft {
@@ -25,6 +27,7 @@ final class PractitionerDraft extends RegistrationDraft {
     required super.role,
     super.email,
     super.otpMethod,
+    super.password,
     required this.fullName,
     required this.governorateId,
     required this.universityId,
@@ -46,6 +49,7 @@ final class PractitionerDraft extends RegistrationDraft {
     graduationYear,
     email,
     otpMethod,
+    password,
   ];
 }
 
@@ -54,6 +58,7 @@ final class PharmacyOwnerDraft extends RegistrationDraft {
     required super.phone,
     super.email,
     super.otpMethod,
+    super.password,
     required this.pharmacyName,
     required this.licenseHolderName,
     required this.managerName,
@@ -84,6 +89,7 @@ final class PharmacyOwnerDraft extends RegistrationDraft {
     address,
     email,
     otpMethod,
+    password,
   ];
 }
 
@@ -92,6 +98,7 @@ final class LegalConsultantDraft extends RegistrationDraft {
     required super.phone,
     super.email,
     super.otpMethod,
+    super.password,
     required this.fullName,
     required this.governorateId,
     required this.barRegistrationNumber,
@@ -131,5 +138,6 @@ final class LegalConsultantDraft extends RegistrationDraft {
     consent,
     email,
     otpMethod,
+    password,
   ];
 }

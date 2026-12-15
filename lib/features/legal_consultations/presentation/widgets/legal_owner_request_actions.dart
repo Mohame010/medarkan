@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medarkan/core/l10n/l10n.dart';
 import 'package:medarkan/core/theme/app_spacing.dart';
-import 'package:medarkan/core/widgets/app_button.dart';
 import 'package:medarkan/features/legal_consultations/domain/entities/legal_owner_entities.dart';
 import 'package:medarkan/features/legal_consultations/presentation/cubit/legal_owner_cubits.dart';
 
@@ -13,12 +12,6 @@ class LegalOwnerRequestBottomAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (request.status == 'matched') {
-      return AppButton(
-        text: context.l10n.legalOwnerMarkDone,
-        onPressed: context.read<LegalOwnerRequestDetailsCubit>().complete,
-      );
-    }
     if (request.status != 'open') return const SizedBox.shrink();
     return OutlinedButton.icon(
       onPressed: () => _confirmCancel(context),

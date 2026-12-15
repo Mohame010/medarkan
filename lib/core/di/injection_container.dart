@@ -1,11 +1,14 @@
 import 'package:get_it/get_it.dart';
+import 'package:medarkan/features/admin_review/data/repositories/admin_legal_consultations_repository_impl.dart';
 import 'package:medarkan/features/admin_review/data/repositories/admin_mfa_repository_impl.dart';
 import 'package:medarkan/features/admin_review/data/repositories/admin_review_repository_impl.dart';
 import 'package:medarkan/features/admin_review/data/repositories/admin_pharmacy_review_repository_impl.dart';
+import 'package:medarkan/features/admin_review/domain/repositories/admin_legal_consultations_repository.dart';
 import 'package:medarkan/features/admin_review/domain/repositories/admin_mfa_repository.dart';
 import 'package:medarkan/features/admin_review/domain/entities/admin_review_kind_descriptor.dart';
 import 'package:medarkan/features/admin_review/domain/repositories/admin_review_repository.dart';
 import 'package:medarkan/features/admin_review/domain/repositories/admin_pharmacy_review_repository.dart';
+import 'package:medarkan/features/admin_review/domain/usecases/admin_legal_consultations_use_case.dart';
 import 'package:medarkan/features/admin_review/domain/usecases/claim_admin_pharmacy_verification_use_case.dart';
 import 'package:medarkan/features/admin_review/domain/usecases/decide_admin_pharmacy_verification_use_case.dart';
 import 'package:medarkan/features/admin_review/domain/usecases/download_admin_pharmacy_evidence_use_case.dart';
@@ -21,6 +24,7 @@ import 'package:medarkan/features/admin_review/domain/usecases/prepare_admin_mfa
 import 'package:medarkan/features/admin_review/domain/usecases/refresh_admin_session_use_case.dart';
 import 'package:medarkan/features/admin_review/domain/usecases/release_admin_verification_use_case.dart';
 import 'package:medarkan/features/admin_review/domain/usecases/verify_admin_mfa_use_case.dart';
+import 'package:medarkan/features/admin_review/presentation/cubit/admin_legal_consultations_cubit.dart';
 import 'package:medarkan/features/admin_review/presentation/cubit/admin_entry_cubit.dart';
 import 'package:medarkan/features/admin_review/presentation/cubit/admin_gate_cubit.dart';
 import 'package:medarkan/features/admin_review/presentation/cubit/admin_mfa_cubit.dart';
@@ -46,6 +50,7 @@ import 'package:medarkan/features/auth/domain/usecases/get_my_roles_use_case.dar
 import 'package:medarkan/features/auth/domain/usecases/observe_auth_state_use_case.dart';
 import 'package:medarkan/features/auth/domain/usecases/send_email_otp_use_case.dart';
 import 'package:medarkan/features/auth/domain/usecases/send_phone_otp_use_case.dart';
+import 'package:medarkan/features/auth/domain/usecases/get_otp_availability_use_case.dart';
 import 'package:medarkan/features/auth/domain/usecases/sign_out_use_case.dart';
 import 'package:medarkan/features/auth/domain/usecases/verify_email_otp_use_case.dart';
 import 'package:medarkan/features/auth/domain/usecases/verify_phone_otp_use_case.dart';
@@ -67,6 +72,10 @@ import 'package:medarkan/features/plans/data/repositories/plan_repository_impl.d
 import 'package:medarkan/features/plans/domain/repositories/plan_repository.dart';
 import 'package:medarkan/features/plans/domain/usecases/plans_use_case.dart';
 import 'package:medarkan/features/plans/presentation/cubit/plans_cubit.dart';
+import 'package:medarkan/features/career_consultations/data/career_consultation_repository_impl.dart';
+import 'package:medarkan/features/career_consultations/domain/repositories/career_consultation_repository.dart';
+import 'package:medarkan/features/career_consultations/domain/usecases/career_consultations_use_case.dart';
+import 'package:medarkan/features/career_consultations/presentation/cubit/career_consultations_cubit.dart';
 import 'package:medarkan/features/jobs/data/repositories/job_repository_impl.dart';
 import 'package:medarkan/features/jobs/data/datasources/saved_jobs_local_data_source.dart';
 import 'package:medarkan/features/jobs/data/repositories/saved_job_repository_impl.dart';
@@ -251,11 +260,19 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton<PlanRepository>(
     () => PlanRepositoryImpl(client: Supabase.instance.client),
   );
+  sl.registerLazySingleton<CareerConsultationRepository>(
+    () => CareerConsultationRepositoryImpl(Supabase.instance.client),
+  );
   sl.registerLazySingleton<UrgentRepository>(
     () => UrgentRepositoryImpl(Supabase.instance.client),
   );
   sl.registerLazySingleton<AdminReviewRepository>(
     () => AdminReviewRepositoryImpl(client: Supabase.instance.client),
+  );
+  sl.registerLazySingleton<AdminLegalConsultationsRepository>(
+    () => AdminLegalConsultationsRepositoryImpl(
+      client: Supabase.instance.client,
+    ),
   );
   sl.registerLazySingleton<AdminPharmacyReviewRepository>(
     () => AdminPharmacyReviewRepositoryImpl(client: Supabase.instance.client),
@@ -362,6 +379,7 @@ Future<void> initializeDependencies() async {
       authRepository: sl<AuthRepository>(),
       registrationRepository: sl<RegistrationRepository>(),
       draftStore: sl<RegistrationDraftStore>(),
+      submitDraft: sl<SubmitRegistrationDraftUseCase>(),
     ),
   );
   sl.registerLazySingleton<SubmitRegistrationDraftUseCase>(
@@ -370,6 +388,9 @@ Future<void> initializeDependencies() async {
       registrationRepository: sl<RegistrationRepository>(),
       authRepository: sl<AuthRepository>(),
     ),
+  );
+  sl.registerLazySingleton<GetOtpAvailabilityUseCase>(
+    () => GetOtpAvailabilityUseCase(sl<AuthRepository>()),
   );
   sl.registerLazySingleton<ClearRegistrationDraftUseCase>(
     () =>
@@ -430,6 +451,9 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton<PlansUseCase>(
     () => PlansUseCase(sl<PlanRepository>()),
   );
+  sl.registerLazySingleton<CareerConsultationsUseCase>(
+    () => CareerConsultationsUseCase(sl<CareerConsultationRepository>()),
+  );
   sl.registerLazySingleton<SavedJobsUseCase>(
     () => SavedJobsUseCase(sl<SavedJobRepository>()),
   );
@@ -443,6 +467,11 @@ Future<void> initializeDependencies() async {
   );
   sl.registerLazySingleton<ListAdminQueueUseCase>(
     () => ListAdminQueueUseCase(sl<AdminReviewRepository>()),
+  );
+  sl.registerLazySingleton<AdminLegalConsultationsUseCase>(
+    () => AdminLegalConsultationsUseCase(
+      sl<AdminLegalConsultationsRepository>(),
+    ),
   );
   sl.registerLazySingleton<ClaimAdminVerificationUseCase>(
     () => ClaimAdminVerificationUseCase(sl<AdminReviewRepository>()),
@@ -615,11 +644,10 @@ Future<void> initializeDependencies() async {
         ConsultantProfileCubit(sl<LegalConsultantRepository>(), holder),
   );
   sl.registerFactory<PhoneLoginCubit>(
-    () => PhoneLoginCubit(sendPhoneOtpUseCase: sl<SendPhoneOtpUseCase>()),
+    () => PhoneLoginCubit(authRepository: sl<AuthRepository>()),
   );
   sl.registerFactory<EmailLoginCubit>(
     () => EmailLoginCubit(
-      sendEmailOtpUseCase: sl<SendEmailOtpUseCase>(),
       authRepository: sl<AuthRepository>(),
     ),
   );
@@ -689,6 +717,12 @@ Future<void> initializeDependencies() async {
     () => MyApplicationsCubit(applications: sl<ApplicationsUseCase>()),
   );
   sl.registerFactory<PlansCubit>(() => PlansCubit(sl<PlansUseCase>()));
+  sl.registerFactoryParam<CareerConsultationsCubit, bool, void>(
+    (admin, _) => CareerConsultationsCubit(
+      sl<CareerConsultationsUseCase>(),
+      admin: admin,
+    ),
+  );
   sl.registerFactory<UrgentListCubit>(
     () => UrgentListCubit(service: sl<UrgentServiceUseCase>()),
   );
@@ -773,6 +807,9 @@ Future<void> initializeDependencies() async {
   );
   sl.registerFactory<AdminEntryCubit>(
     () => AdminEntryCubit(getStatus: sl<GetAdminStatusUseCase>()),
+  );
+  sl.registerFactory<AdminLegalConsultationsCubit>(
+    () => AdminLegalConsultationsCubit(sl<AdminLegalConsultationsUseCase>()),
   );
   sl.registerFactory<AdminGateCubit>(
     () => AdminGateCubit(getStatus: sl<GetAdminStatusUseCase>()),

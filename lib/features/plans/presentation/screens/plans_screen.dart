@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:medarkan/core/config/trial_mode_config.dart';
 import 'package:medarkan/core/l10n/l10n.dart';
 import 'package:medarkan/core/payments/online_payments_availability.dart';
 import 'package:medarkan/core/theme/app_spacing.dart';
@@ -15,12 +16,33 @@ import 'package:medarkan/features/plans/presentation/widgets/active_plan_card.da
 import 'package:medarkan/features/plans/presentation/widgets/plan_option_card.dart';
 import 'package:medarkan/core/payments/fawaterak_payment_screen.dart';
 
-class PlansScreen extends StatelessWidget {
+class PlansScreen extends StatefulWidget {
   const PlansScreen({super.key});
 
   @override
+  State<PlansScreen> createState() => _PlansScreenState();
+}
+
+class _PlansScreenState extends State<PlansScreen> {
+  late final Future<bool> _shouldShowPlans;
+
+  @override
+  void initState() {
+    super.initState();
+    _shouldShowPlans = _checkAvailability();
+  }
+
+  Future<bool> _checkAvailability() async {
+    final results = await Future.wait([
+      OnlinePaymentsAvailability.isEnabled(),
+      TrialModeConfig.isEnabled(),
+    ]);
+    return results[0] && !results[1];
+  }
+
+  @override
   Widget build(BuildContext context) => FutureBuilder<bool>(
-    future: OnlinePaymentsAvailability.isEnabled(),
+    future: _shouldShowPlans,
     builder: (context, snapshot) {
       if (snapshot.data != true) return const SizedBox.shrink();
       return ScreenWrapper(

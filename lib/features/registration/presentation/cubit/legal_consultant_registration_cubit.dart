@@ -122,6 +122,7 @@ class LegalConsultantRegistrationCubit
     required String hourlyRateEgp,
     String? email,
     RegistrationOtpMethod otpMethod = RegistrationOtpMethod.phone,
+    String? password,
   }) async {
     final errors = <String, String>{};
     final name = fullName.trim();
@@ -195,6 +196,7 @@ class LegalConsultantRegistrationCubit
         consent: true,
         email: email?.trim().toLowerCase(),
         otpMethod: otpMethod,
+        password: password,
       ),
     );
     if (isClosed) return false;

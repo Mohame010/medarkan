@@ -17,12 +17,7 @@ final class EmailLoginLoading extends EmailLoginState {
 }
 
 final class EmailLoginSuccess extends EmailLoginState {
-  const EmailLoginSuccess(this.email);
-
-  final String email;
-
-  @override
-  List<Object?> get props => [email];
+  const EmailLoginSuccess();
 }
 
 final class EmailLoginFailure extends EmailLoginState {

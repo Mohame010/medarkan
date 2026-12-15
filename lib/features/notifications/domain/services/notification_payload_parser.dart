@@ -69,11 +69,17 @@ abstract final class NotificationPayloadParser {
       NotificationEventTypes.legalProposalNotChosen ||
       NotificationEventTypes.legalRequestCancelled ||
       NotificationEventTypes.legalRequestExpired ||
-      NotificationEventTypes.legalReviewReceived => {
+      NotificationEventTypes.legalReviewReceived ||
+      NotificationEventTypes.legalRequestCompleted => {
         'notification_id',
         'event_type',
         'entity_id',
         'request_id',
+      },
+      NotificationEventTypes.careerConsultationCompleted => {
+        'notification_id',
+        'event_type',
+        'entity_id',
       },
       _ => const <String>{},
     };

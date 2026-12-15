@@ -9,6 +9,7 @@ final class PlanOption extends Equatable {
     required this.applicationsIncluded,
     required this.urgentIncluded,
     required this.proposalsIncluded,
+    this.legalConsultationsIncluded = 0,
     required this.durationDays,
     required this.pricePiasters,
   });
@@ -20,6 +21,7 @@ final class PlanOption extends Equatable {
   final int applicationsIncluded;
   final int urgentIncluded;
   final int proposalsIncluded;
+  final int legalConsultationsIncluded;
   final int durationDays;
   final int pricePiasters;
 
@@ -32,6 +34,7 @@ final class PlanOption extends Equatable {
     applicationsIncluded,
     urgentIncluded,
     proposalsIncluded,
+    legalConsultationsIncluded,
     durationDays,
     pricePiasters,
   ];
@@ -50,6 +53,8 @@ final class ActivePlanSubscription extends Equatable {
     required this.urgentUsed,
     required this.proposalsLimit,
     required this.proposalsUsed,
+    this.legalConsultationsLimit = 0,
+    this.legalConsultationsUsed = 0,
     required this.startsAt,
     required this.endsAt,
   });
@@ -65,12 +70,16 @@ final class ActivePlanSubscription extends Equatable {
   final int urgentUsed;
   final int proposalsLimit;
   final int proposalsUsed;
+  final int legalConsultationsLimit;
+  final int legalConsultationsUsed;
   final DateTime startsAt;
   final DateTime endsAt;
 
   int get applicationsRemaining => applicationsLimit - applicationsUsed;
   int get urgentRemaining => urgentLimit - urgentUsed;
   int get proposalsRemaining => proposalsLimit - proposalsUsed;
+  int get legalConsultationsRemaining =>
+      legalConsultationsLimit - legalConsultationsUsed;
 
   @override
   List<Object?> get props => [
@@ -85,6 +94,8 @@ final class ActivePlanSubscription extends Equatable {
     urgentUsed,
     proposalsLimit,
     proposalsUsed,
+    legalConsultationsLimit,
+    legalConsultationsUsed,
     startsAt,
     endsAt,
   ];

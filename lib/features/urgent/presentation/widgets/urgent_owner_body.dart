@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:medarkan/core/config/trial_mode_config.dart';
 import 'package:medarkan/core/l10n/l10n.dart';
 import 'package:medarkan/core/theme/app_spacing.dart';
 import 'package:medarkan/core/widgets/app_loading_skeleton.dart';
@@ -11,7 +12,7 @@ import 'package:medarkan/features/urgent/presentation/widgets/urgent_owner_form_
 import 'package:medarkan/features/urgent/presentation/widgets/urgent_owner_intro_card.dart';
 import 'package:medarkan/features/urgent/presentation/widgets/urgent_owner_request_section.dart';
 
-class UrgentOwnerBody extends StatelessWidget {
+class UrgentOwnerBody extends StatefulWidget {
   const UrgentOwnerBody({
     required this.state,
     required this.areaController,
@@ -76,7 +77,49 @@ class UrgentOwnerBody extends StatelessWidget {
   final ValueChanged<String> onOpenOnlinePayment;
 
   @override
+  State<UrgentOwnerBody> createState() => _UrgentOwnerBodyState();
+}
+
+class _UrgentOwnerBodyState extends State<UrgentOwnerBody> {
+  late final Future<bool> _trialModeEnabled;
+
+  @override
+  void initState() {
+    super.initState();
+    _trialModeEnabled = TrialModeConfig.isEnabled();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final state = widget.state;
+    final areaController = widget.areaController;
+    final feeController = widget.feeController;
+    final contactPhoneController = widget.contactPhoneController;
+    final timeController = widget.timeController;
+    final customCenterController = widget.customCenterController;
+    final customAreaController = widget.customAreaController;
+    final customCenterFocusNode = widget.customCenterFocusNode;
+    final customAreaFocusNode = widget.customAreaFocusNode;
+    final centerCode = widget.centerCode;
+    final areaCode = widget.areaCode;
+    final positionType = widget.positionType;
+    final duration = widget.duration;
+    final startsAt = widget.startsAt;
+    final feeSliderValue = widget.feeSliderValue;
+    final minFee = widget.minFee;
+    final maxFee = widget.maxFee;
+    final feeDivisions = widget.feeDivisions;
+    final onlinePaymentsEnabled = widget.onlinePaymentsEnabled;
+    final isOpeningPayment = widget.isOpeningPayment;
+    final onPharmacySelected = widget.onPharmacySelected;
+    final onCenterChanged = widget.onCenterChanged;
+    final onAreaChanged = widget.onAreaChanged;
+    final onPickDateTime = widget.onPickDateTime;
+    final onPositionTypeChanged = widget.onPositionTypeChanged;
+    final onDurationChanged = widget.onDurationChanged;
+    final onFeeTextChanged = widget.onFeeTextChanged;
+    final onFeeSliderChanged = widget.onFeeSliderChanged;
+    final onOpenOnlinePayment = widget.onOpenOnlinePayment;
     final l10n = context.l10n;
     if (state.status == UrgentOwnerStatus.loading && state.pharmacies.isEmpty) {
       return const AppLoadingSkeleton(rows: 6);
@@ -122,10 +165,20 @@ class UrgentOwnerBody extends StatelessWidget {
             if (value != null) onPharmacySelected(value);
           },
         ),
-        if (overview != null && entitlements != null) ...[
-          const SizedBox(height: AppSpacing.md),
-          UrgentOwnerPlanCard(overview: overview, entitlements: entitlements),
-        ],
+        if (overview != null && entitlements != null)
+          FutureBuilder<bool>(
+            future: _trialModeEnabled,
+            builder: (context, snapshot) {
+              if (snapshot.data == true) return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsetsDirectional.only(top: AppSpacing.md),
+                child: UrgentOwnerPlanCard(
+                  overview: overview,
+                  entitlements: entitlements,
+                ),
+              );
+            },
+          ),
         const SizedBox(height: AppSpacing.xxl),
         UrgentOwnerFormFields(
           state: state,

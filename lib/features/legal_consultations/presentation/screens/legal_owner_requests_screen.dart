@@ -16,10 +16,7 @@ class LegalOwnerRequestsScreen extends StatelessWidget {
   Widget build(BuildContext context) => ScreenWrapper(
     scrollable: false,
     appBar: AppBar(title: Text(context.l10n.legalOwnerMyRequests)),
-    bottomNavigationBar: _NewConsultationButton(
-      onPressed: () => _openCreateRequest(context),
-    ),
-    child: const LegalOwnerRequestsView(showCreateAction: false),
+    child: const LegalOwnerRequestsView(),
   );
 }
 
@@ -29,104 +26,98 @@ class LegalOwnerRequestsView extends StatelessWidget {
   final bool showCreateAction;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget build(BuildContext context) => Stack(
     children: [
-      if (showCreateAction)
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            AppSpacing.xl,
-            AppSpacing.md,
-            AppSpacing.xl,
-            AppSpacing.sm,
-          ),
-          child: _NewConsultationButton(
-            onPressed: () => _openCreateRequest(context),
-          ),
-        ),
-      Expanded(
-        child:
-            BlocBuilder<LegalOwnerRequestListCubit, LegalOwnerRequestListState>(
-              builder: (context, state) => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+      BlocBuilder<LegalOwnerRequestListCubit, LegalOwnerRequestListState>(
+        builder: (context, state) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.xl,
+                AppSpacing.md,
+                AppSpacing.xl,
+                AppSpacing.sm,
+              ),
+              child: Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
                 children: [
-                  Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      AppSpacing.xl,
-                      AppSpacing.md,
-                      AppSpacing.xl,
-                      AppSpacing.sm,
+                  ChoiceChip(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
                     ),
-                    child: Wrap(
-                      spacing: AppSpacing.sm,
-                      runSpacing: AppSpacing.sm,
-                      children: [
-                        ChoiceChip(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
-                          ),
-                          label: Text(context.l10n.legalOwnerRequestsFilterAll),
-                          selected: state.filters.status == null,
-                          onSelected: (_) => context
-                              .read<LegalOwnerRequestListCubit>()
-                              .setStatusFilter(null),
-                        ),
-                        ChoiceChip(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
-                          ),
-                          label: Text(
-                            context.l10n.legalOwnerRequestsFilterOpen,
-                          ),
-                          selected: state.filters.status == 'open',
-                          onSelected: (selected) {
-                            if (selected) {
-                              context
-                                  .read<LegalOwnerRequestListCubit>()
-                                  .setStatusFilter('open');
-                            }
-                          },
-                        ),
-                        ChoiceChip(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
-                          ),
-                          label: Text(
-                            context.l10n.legalOwnerRequestsFilterCancelled,
-                          ),
-                          selected: state.filters.status == 'cancelled',
-                          onSelected: (selected) {
-                            if (selected) {
-                              context
-                                  .read<LegalOwnerRequestListCubit>()
-                                  .setStatusFilter('cancelled');
-                            }
-                          },
-                        ),
-                        ChoiceChip(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
-                          ),
-                          label: Text(
-                            context.l10n.legalOwnerRequestsFilterExpired,
-                          ),
-                          selected: state.filters.status == 'expired',
-                          onSelected: (selected) {
-                            if (selected) {
-                              context
-                                  .read<LegalOwnerRequestListCubit>()
-                                  .setStatusFilter('expired');
-                            }
-                          },
-                        ),
-                      ],
-                    ),
+                    label: Text(context.l10n.legalOwnerRequestsFilterAll),
+                    selected: state.filters.status == null,
+                    onSelected: (_) => context
+                        .read<LegalOwnerRequestListCubit>()
+                        .setStatusFilter(null),
                   ),
-                  Expanded(child: _requestBody(context, state)),
+                  ChoiceChip(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    label: Text(
+                      context.l10n.legalOwnerRequestsFilterOpen,
+                    ),
+                    selected: state.filters.status == 'open',
+                    onSelected: (selected) {
+                      if (selected) {
+                        context
+                            .read<LegalOwnerRequestListCubit>()
+                            .setStatusFilter('open');
+                      }
+                    },
+                  ),
+                  ChoiceChip(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    label: Text(
+                      context.l10n.legalOwnerRequestsFilterCancelled,
+                    ),
+                    selected: state.filters.status == 'cancelled',
+                    onSelected: (selected) {
+                      if (selected) {
+                        context
+                            .read<LegalOwnerRequestListCubit>()
+                            .setStatusFilter('cancelled');
+                      }
+                    },
+                  ),
+                  ChoiceChip(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    label: Text(
+                      context.l10n.legalOwnerRequestsFilterExpired,
+                    ),
+                    selected: state.filters.status == 'expired',
+                    onSelected: (selected) {
+                      if (selected) {
+                        context
+                            .read<LegalOwnerRequestListCubit>()
+                            .setStatusFilter('expired');
+                      }
+                    },
+                  ),
                 ],
               ),
             ),
+            Expanded(child: _requestBody(context, state)),
+          ],
+        ),
       ),
+      if (showCreateAction)
+        Positioned(
+          right: AppSpacing.xl,
+          bottom: AppSpacing.xl,
+          child: FloatingActionButton.extended(
+            onPressed: () => _openCreateRequest(context),
+            icon: const Icon(Icons.add_rounded),
+            label: Text(context.l10n.legalOwnerNewRequest),
+          ),
+        ),
     ],
   );
 
@@ -173,7 +164,12 @@ class LegalOwnerRequestsView extends StatelessWidget {
         onRefresh: context.read<LegalOwnerRequestListCubit>().load,
         child: ListView.separated(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsetsDirectional.all(AppSpacing.xl),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpacing.xl,
+            AppSpacing.xl,
+            AppSpacing.xl,
+            AppSpacing.huge + AppSpacing.xxl,
+          ),
           itemCount: state.items.length + (state.loadingMore ? 1 : 0),
           separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
           itemBuilder: (context, i) {
@@ -235,25 +231,6 @@ class LegalOwnerRequestsView extends StatelessWidget {
     'expired' => c.l10n.legalOwnerStatusExpired,
     _ => s,
   };
-}
-
-class _NewConsultationButton extends StatelessWidget {
-  const _NewConsultationButton({required this.onPressed});
-
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: const BoxConstraints(
-      minHeight: AppSpacing.minTouchTarget,
-      minWidth: double.infinity,
-    ),
-    child: ElevatedButton.icon(
-      onPressed: onPressed,
-      icon: const Icon(Icons.add_rounded),
-      label: Text(context.l10n.legalOwnerNewRequest),
-    ),
-  );
 }
 
 Future<void> _openCreateRequest(BuildContext context) async {

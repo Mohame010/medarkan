@@ -5,6 +5,7 @@ import 'package:medarkan/core/widgets/app_button.dart';
 import 'package:medarkan/core/widgets/app_text_field.dart';
 import 'package:medarkan/features/applications/presentation/widgets/apply_dialog.dart';
 import 'package:medarkan/features/jobs/domain/entities/job_question.dart';
+import 'package:medarkan/features/applications/domain/entities/google_drive_cv_link.dart';
 
 class ApplyScreen extends StatefulWidget {
   const ApplyScreen({required this.questions, super.key});
@@ -17,6 +18,7 @@ class ApplyScreen extends StatefulWidget {
 
 class _ApplyScreenState extends State<ApplyScreen> {
   final _phoneController = TextEditingController();
+  final _cvController = TextEditingController();
   late final Map<String, TextEditingController> _answerControllers = {
     for (final question in widget.questions)
       question.id: TextEditingController(),
@@ -24,10 +26,12 @@ class _ApplyScreenState extends State<ApplyScreen> {
   bool _consented = false;
   bool _showConsentError = false;
   bool _showAnswersError = false;
+  bool _showCvError = false;
 
   @override
   void dispose() {
     _phoneController.dispose();
+    _cvController.dispose();
     for (final controller in _answerControllers.values) {
       controller.dispose();
     }
@@ -41,12 +45,14 @@ class _ApplyScreenState extends State<ApplyScreen> {
     setState(() {
       _showConsentError = !_consented;
       _showAnswersError = missingAnswer;
+      _showCvError = !GoogleDriveCvLink.isValid(_cvController.text);
     });
-    if (!_consented || missingAnswer) return;
+    if (!_consented || missingAnswer || _showCvError) return;
 
     Navigator.of(context).pop(
       ApplySubmission(
         phone: _phoneController.text.trim(),
+        cvUrl: _cvController.text.trim(),
         answers: [
           for (final question in widget.questions)
             JobQuestionAnswer(
@@ -92,6 +98,17 @@ class _ApplyScreenState extends State<ApplyScreen> {
                 helperText: l10n.applicationsPhoneHelper,
                 keyboardType: TextInputType.phone,
                 textDirection: TextDirection.ltr,
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Text(l10n.applicationsCvDriveHint),
+              const SizedBox(height: AppSpacing.xs),
+              AppTextField(
+                controller: _cvController,
+                label: l10n.applicationsCvLabel,
+                keyboardType: TextInputType.url,
+                textDirection: TextDirection.ltr,
+                maxLength: 300,
+                errorText: _showCvError ? l10n.applicationsCvInvalid : null,
               ),
               if (widget.questions.isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.xxl),

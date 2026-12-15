@@ -3,6 +3,7 @@ import 'package:medarkan/core/error/failures.dart';
 import 'package:medarkan/core/utils/phone_normalizer.dart';
 import 'package:medarkan/features/auth/domain/repositories/auth_repository.dart';
 import 'package:medarkan/features/registration/domain/entities/registration_draft.dart';
+import 'package:medarkan/features/registration/domain/entities/registration_otp_method.dart';
 import 'package:medarkan/features/registration/domain/repositories/registration_repository.dart';
 import 'package:medarkan/features/registration/domain/stores/registration_draft_store.dart';
 
@@ -38,7 +39,7 @@ class SubmitRegistrationDraftUseCase {
     final identityMatches = draft.otpMethod.name == 'email'
         ? currentUser.email?.trim().toLowerCase() == draft.email
         : PhoneNormalizer.normalize(currentUser.phone ?? '') ==
-            PhoneNormalizer.normalize(draft.phone);
+              PhoneNormalizer.normalize(draft.phone);
     if (!identityMatches) {
       _draftStore.clear();
       return const ApiResult.failure(
@@ -67,6 +68,13 @@ class SubmitRegistrationDraftUseCase {
     };
 
     if (rpcResult.isSuccess) {
+      if (draft.password != null &&
+          draft.otpMethod != RegistrationOtpMethod.none) {
+        final passwordResult = await _authRepository.updatePassword(
+          draft.password!,
+        );
+        if (passwordResult.isFailure) return passwordResult;
+      }
       _draftStore.clear();
       return const ApiResult.success(null);
     }

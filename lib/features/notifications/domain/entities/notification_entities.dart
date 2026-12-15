@@ -21,6 +21,8 @@ abstract final class NotificationEventTypes {
   static const legalRequestCancelled = 'legal_request_cancelled';
   static const legalRequestExpired = 'legal_request_expired';
   static const legalReviewReceived = 'legal_review_received';
+  static const legalRequestCompleted = 'legal_request_completed';
+  static const careerConsultationCompleted = 'career_consultation_completed';
   static const consultantVerificationDecided =
       'consultant_verification_decided';
 
@@ -44,6 +46,8 @@ abstract final class NotificationEventTypes {
     legalRequestCancelled,
     legalRequestExpired,
     legalReviewReceived,
+    legalRequestCompleted,
+    careerConsultationCompleted,
     consultantVerificationDecided,
   };
 }

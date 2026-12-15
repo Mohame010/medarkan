@@ -64,10 +64,7 @@ class RegistrationDropdownField<T> extends StatelessWidget {
               .map(
                 (item) => DropdownMenuItem<T>(
                   value: item,
-                  child: Text(
-                    itemLabel(item),
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  child: Text(itemLabel(item), overflow: TextOverflow.ellipsis),
                 ),
               )
               .toList(growable: false),

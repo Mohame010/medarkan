@@ -92,6 +92,7 @@ class SeekerJobDetailsCubit extends Cubit<SeekerJobDetailsState> {
 
   Future<void> apply({
     String? contactPhone,
+    String? cvUrl,
     List<JobQuestionAnswer> answers = const [],
   }) async {
     if (state.isApplying || state.application != null) return;
@@ -106,6 +107,7 @@ class SeekerJobDetailsCubit extends Cubit<SeekerJobDetailsState> {
       jobId: jobId,
       consentShare: true,
       contactPhone: contactPhone,
+      cvUrl: cvUrl,
       answers: answers,
     );
     if (isClosed) return;

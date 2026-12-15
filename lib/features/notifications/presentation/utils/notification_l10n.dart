@@ -27,6 +27,9 @@ String notificationTitle(AppLocalizations l10n, String eventType) =>
         l10n.notificationLegalProposalTitle,
       NotificationEventTypes.legalReviewReceived =>
         l10n.notificationLegalReviewTitle,
+      NotificationEventTypes.legalRequestCompleted =>
+        l10n.legalOwnerReviewTitle,
+      NotificationEventTypes.careerConsultationCompleted => l10n.careerRate,
       NotificationEventTypes.consultantVerificationDecided =>
         l10n.notificationConsultantVerificationTitle,
       _ => l10n.notificationsTitle,
@@ -60,6 +63,8 @@ String notificationBody(
   NotificationEventTypes.legalReviewReceived ||
   NotificationEventTypes.consultantVerificationDecided =>
     l10n.notificationLegalGenericBody,
+  NotificationEventTypes.legalRequestCompleted => l10n.careerRatePrompt,
+  NotificationEventTypes.careerConsultationCompleted => l10n.careerRatePrompt,
   _ => l10n.notificationGenericBody,
 };
 

@@ -86,7 +86,10 @@ class _OwnerApplicationsScreenState extends State<OwnerApplicationsScreen> {
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.md),
+                padding: const EdgeInsetsDirectional.only(
+                  top: AppSpacing.sm,
+                  bottom: AppSpacing.md,
+                ),
                 child: ApplicationStatusFilter(
                   value: state.filter,
                   onChanged: cubit.setFilter,

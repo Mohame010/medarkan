@@ -1,14 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:medarkan/core/config/trial_mode_config.dart';
 import 'package:medarkan/core/l10n/l10n.dart';
 import 'package:medarkan/core/router/app_routes.dart';
 import 'package:medarkan/core/theme/app_spacing.dart';
 import 'package:medarkan/core/widgets/app_loading_skeleton.dart';
 import 'package:medarkan/features/legal_consultations/presentation/cubit/legal_owner_cubits.dart';
 
-class OwnerLegalHomeSection extends StatelessWidget {
+class OwnerLegalHomeSection extends StatefulWidget {
   const OwnerLegalHomeSection({super.key});
+
+  @override
+  State<OwnerLegalHomeSection> createState() => _OwnerLegalHomeSectionState();
+}
+
+class _OwnerLegalHomeSectionState extends State<OwnerLegalHomeSection> {
+  late final Future<bool> _trialModeEnabled;
+
+  @override
+  void initState() {
+    super.initState();
+    _trialModeEnabled = TrialModeConfig.isEnabled();
+  }
+
   @override
   Widget build(
     BuildContext context,
@@ -120,59 +135,56 @@ class OwnerLegalHomeSection extends StatelessWidget {
                   ),
                 )
               else ...[
-                Container(
-                  padding: const EdgeInsetsDirectional.all(AppSpacing.md),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerLowest,
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.info_outline_rounded,
-                        color: theme.colorScheme.primary,
+                FutureBuilder<bool>(
+                  future: _trialModeEnabled,
+                  builder: (context, snapshot) {
+                    if (snapshot.data == true) return const SizedBox.shrink();
+                    return Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        bottom: AppSpacing.lg,
                       ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(
-                        child: Text(
-                          context.l10n.legalOwnerLimits(
-                            e.dailyRemaining,
-                            e.openRemaining,
-                          ),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            height: 1.5,
+                      child: Container(
+                        padding: const EdgeInsetsDirectional.all(AppSpacing.md),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.surfaceContainerLowest,
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radiusMd,
                           ),
                         ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.info_outline_rounded,
+                              color: theme.colorScheme.primary,
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            Expanded(
+                              child: Text(
+                                context.l10n.legalOwnerLimits(
+                                  e.dailyRemaining,
+                                  e.openRemaining,
+                                ),
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  height: 1.5,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ],
-                  ),
+                    );
+                  },
                 ),
-                const SizedBox(height: AppSpacing.lg),
                 FilledButton.icon(
                   onPressed: () => context.push(AppRoutes.legalOwnerCreate),
                   icon: const Icon(Icons.add_rounded),
                   label: Text(context.l10n.legalOwnerNewRequest),
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () =>
-                            context.push(AppRoutes.legalOwnerRequests),
-                        icon: const Icon(Icons.list_alt_rounded),
-                        label: Text(context.l10n.legalOwnerMyRequests),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () => context.push(AppRoutes.legalDirectory),
-                        icon: const Icon(Icons.people_outline_rounded),
-                        label: Text(context.l10n.legalDirectoryTitle),
-                      ),
-                    ),
-                  ],
+                OutlinedButton.icon(
+                  onPressed: () => context.push(AppRoutes.legalOwnerRequests),
+                  icon: const Icon(Icons.list_alt_rounded),
+                  label: Text(context.l10n.legalOwnerMyRequests),
                 ),
               ],
             ],

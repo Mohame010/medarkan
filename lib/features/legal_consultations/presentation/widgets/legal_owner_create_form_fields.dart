@@ -1,28 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medarkan/core/l10n/l10n.dart';
 import 'package:medarkan/core/theme/app_spacing.dart';
 import 'package:medarkan/core/widgets/app_section_card.dart';
-import 'package:medarkan/features/legal_consultations/presentation/cubit/legal_owner_cubits.dart';
-import 'package:medarkan/features/legal_consultations/presentation/widgets/legal_owner_attachment_widgets.dart';
 import 'package:medarkan/features/lookups/domain/entities/legal_specialty.dart';
 import 'package:medarkan/features/pharmacies/domain/entities/pharmacy.dart';
 
 class LegalOwnerCreateFormFields extends StatelessWidget {
   const LegalOwnerCreateFormFields({
-    required this.state,
     required this.verifiedPharmacies,
     required this.specialties,
+    required this.allowNoPharmacy,
     required this.pharmacyId,
     required this.category,
     required this.urgency,
     required this.titleController,
     required this.descriptionController,
     required this.phoneController,
-    required this.isPreparingImages,
-    required this.attachmentFeedback,
-    required this.attachmentFeedbackIsError,
     required this.validateTitle,
     required this.validateDescription,
     required this.validatePhone,
@@ -30,23 +24,18 @@ class LegalOwnerCreateFormFields extends StatelessWidget {
     required this.onCategoryChanged,
     required this.onUrgencyChanged,
     required this.onTextChanged,
-    required this.onPickAttachments,
-    required this.onRemovePage,
     super.key,
   });
 
-  final LegalRequestDraftState state;
   final List<Pharmacy> verifiedPharmacies;
   final List<LegalSpecialty> specialties;
+  final bool allowNoPharmacy;
   final String? pharmacyId;
   final String category;
   final String urgency;
   final TextEditingController titleController;
   final TextEditingController descriptionController;
   final TextEditingController phoneController;
-  final bool isPreparingImages;
-  final String? attachmentFeedback;
-  final bool attachmentFeedbackIsError;
   final FormFieldValidator<String> validateTitle;
   final FormFieldValidator<String> validateDescription;
   final FormFieldValidator<String> validatePhone;
@@ -54,8 +43,6 @@ class LegalOwnerCreateFormFields extends StatelessWidget {
   final ValueChanged<String> onCategoryChanged;
   final ValueChanged<String> onUrgencyChanged;
   final VoidCallback onTextChanged;
-  final VoidCallback onPickAttachments;
-  final Future<void> Function(int page) onRemovePage;
 
   static final _safeTextFormatter = FilteringTextInputFormatter.allow(
     RegExp(r"[\p{L}\p{M}\p{N}\s.,،:؛;!?؟()\-_/']", unicode: true),
@@ -72,7 +59,7 @@ class LegalOwnerCreateFormFields extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (verifiedPharmacies.isEmpty)
+        if (verifiedPharmacies.isEmpty && !allowNoPharmacy)
           AppSectionCard(
             padding: EdgeInsetsDirectional.zero,
             child: ListTile(
@@ -81,7 +68,7 @@ class LegalOwnerCreateFormFields extends StatelessWidget {
               subtitle: Text(l10n.legalOwnerVerifyPharmacyBody),
             ),
           )
-        else
+        else if (verifiedPharmacies.isNotEmpty)
           DropdownButtonFormField<String>(
             initialValue: pharmacyId,
             isExpanded: true,
@@ -92,12 +79,14 @@ class LegalOwnerCreateFormFields extends StatelessWidget {
             items: verifiedPharmacies
                 .map((p) => DropdownMenuItem(value: p.id, child: Text(p.name)))
                 .toList(growable: false),
-            validator: (v) => verifiedPharmacies.any((p) => p.id == v)
-                ? null
-                : l10n.validationRequiredField,
+            validator: (v) =>
+                allowNoPharmacy || verifiedPharmacies.any((p) => p.id == v)
+                    ? null
+                    : l10n.validationRequiredField,
             onChanged: onPharmacyChanged,
           ),
-        const SizedBox(height: AppSpacing.lg),
+        if (verifiedPharmacies.isNotEmpty || !allowNoPharmacy)
+          const SizedBox(height: AppSpacing.lg),
         DropdownButtonFormField<String>(
           initialValue: category,
           isExpanded: true,
@@ -181,74 +170,6 @@ class LegalOwnerCreateFormFields extends StatelessWidget {
             hintText: l10n.legalOwnerContactPhoneHint,
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
-        AppSectionCard(
-          padding: EdgeInsetsDirectional.zero,
-          child: ListTile(
-            leading: const Icon(Icons.attach_file),
-            title: Text(l10n.legalOwnerAttachments),
-            subtitle: Text(l10n.legalOwnerAttachmentPickerHint),
-            trailing: Text('${state.pageCount}/8'),
-            onTap: isPreparingImages ? null : onPickAttachments,
-          ),
-        ),
-        if (isPreparingImages) ...[
-          const SizedBox(height: AppSpacing.sm),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Text(l10n.legalOwnerPreparingAttachments),
-            ],
-          ),
-        ],
-        if (attachmentFeedback != null && !isPreparingImages) ...[
-          const SizedBox(height: AppSpacing.sm),
-          LegalAttachmentFeedback(
-            message: attachmentFeedback!,
-            isError: attachmentFeedbackIsError,
-          ),
-        ],
-        if (state.pageCount > 0) ...[
-          const SizedBox(height: AppSpacing.md),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final page in context.read<LegalRequestDraftCubit>().stagedPages)
-                Stack(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                      child: Image.memory(
-                        context.read<LegalRequestDraftCubit>().stagedPage(page)!,
-                        width: 86,
-                        height: 86,
-                        cacheWidth: 172,
-                        cacheHeight: 172,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    Positioned(
-                      top: 0,
-                      right: 0,
-                      child: IconButton(
-                        onPressed: () => onRemovePage(page),
-                        icon: Icon(
-                          Icons.close,
-                          color: theme.colorScheme.error,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-            ],
-          ),
-        ],
         const SizedBox(height: AppSpacing.xl),
       ],
     );

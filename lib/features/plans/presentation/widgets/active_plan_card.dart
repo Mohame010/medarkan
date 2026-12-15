@@ -84,6 +84,16 @@ class ActivePlanCard extends StatelessWidget {
                 used: subscription.proposalsUsed,
                 total: subscription.proposalsLimit,
               ),
+            if (subscription.legalConsultationsLimit > 0)
+              _PlanUsageRow(
+                icon: Icons.support_agent_outlined,
+                label: l10n.planConsultationsUsage(
+                  subscription.legalConsultationsUsed,
+                  subscription.legalConsultationsLimit,
+                ),
+                used: subscription.legalConsultationsUsed,
+                total: subscription.legalConsultationsLimit,
+              ),
           ],
         ),
       ),

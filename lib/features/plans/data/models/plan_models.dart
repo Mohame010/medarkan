@@ -9,6 +9,8 @@ abstract final class PlanModels {
     applicationsIncluded: (row['applications_included'] as num).toInt(),
     urgentIncluded: (row['urgent_included'] as num).toInt(),
     proposalsIncluded: (row['proposals_included'] as num).toInt(),
+    legalConsultationsIncluded:
+        (row['legal_consultations_included'] as num?)?.toInt() ?? 0,
     durationDays: (row['duration_days'] as num).toInt(),
     pricePiasters: (row['price_piasters'] as num).toInt(),
   );
@@ -26,6 +28,10 @@ abstract final class PlanModels {
         urgentUsed: (row['urgent_used'] as num).toInt(),
         proposalsLimit: (row['proposals_limit'] as num).toInt(),
         proposalsUsed: (row['proposals_used'] as num).toInt(),
+        legalConsultationsLimit:
+            (row['legal_consultations_limit'] as num?)?.toInt() ?? 0,
+        legalConsultationsUsed:
+            (row['legal_consultations_used'] as num?)?.toInt() ?? 0,
         startsAt: DateTime.parse(row['starts_at'] as String),
         endsAt: DateTime.parse(row['ends_at'] as String),
       );

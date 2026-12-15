@@ -2,7 +2,7 @@ import 'package:medarkan/features/applications/domain/entities/application_entit
 
 const applicationPageSize = 20;
 const getMyEntitlementsRpcName = 'get_my_entitlements';
-const applyToJobRpcName = 'apply_to_job';
+const applyToJobRpcName = 'apply_to_job_with_cv';
 const withdrawApplicationRpcName = 'withdraw_application';
 const myApplicationsRpcName = 'my_applications';
 const myApplicationsForJobsRpcName = 'my_applications_for_jobs';
@@ -33,6 +33,7 @@ String applicationFailureCode(String message) {
     'invalid_phone',
     'forbidden',
     'answers_required',
+    'invalid_cv_url',
   };
   return known.contains(message) ? message : 'unknown';
 }

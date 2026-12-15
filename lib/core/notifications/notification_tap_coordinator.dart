@@ -103,6 +103,7 @@ class NotificationTapCoordinator {
       action.data['job_id'] != null
           ? AppRoutes.ownerApplicationsLocation(action.data['job_id']!)
           : null,
+    NotificationEventTypes.applicationStatusChanged => AppRoutes.myApplications,
     NotificationEventTypes.practitionerVerificationDecided => AppRoutes.home,
     NotificationEventTypes.pharmacyVerificationDecided =>
       action.data['pharmacy_id'] != null
@@ -126,12 +127,21 @@ class NotificationTapCoordinator {
     NotificationEventTypes.legalProposalNotChosen ||
     NotificationEventTypes.legalRequestCancelled => AppRoutes.legalProposals,
     NotificationEventTypes.legalReviewReceived => AppRoutes.consultantProfile,
+    NotificationEventTypes.legalRequestCompleted =>
+      action.data['request_id'] != null
+          ? AppRoutes.legalOwnerReviewLocation(action.data['request_id']!)
+          : null,
+    NotificationEventTypes.careerConsultationCompleted =>
+      '${AppRoutes.careerConsultations}?rate=${action.entityId}',
     NotificationEventTypes.urgentRequestNew ||
     NotificationEventTypes.urgentResponseChosen ||
     NotificationEventTypes.urgentResponseNotChosen ||
     NotificationEventTypes.urgentRequestCancelled => AppRoutes.urgentRequests,
+    NotificationEventTypes.urgentResponseReceived =>
+      action.data['request_id'] != null
+          ? AppRoutes.urgentOwnerApplicantsLocation(action.data['request_id']!)
+          : null,
     NotificationEventTypes.urgentPaymentConfirmed ||
-    NotificationEventTypes.urgentResponseReceived ||
     NotificationEventTypes.urgentRequestExpired => AppRoutes.urgentOwner,
     _ => null,
   };

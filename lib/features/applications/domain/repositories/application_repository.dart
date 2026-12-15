@@ -9,10 +9,12 @@ abstract class ApplicationRepository {
     required String jobId,
     required bool consentShare,
     String? contactPhone,
+    String? cvUrl,
     List<JobQuestionAnswer> answers = const [],
   });
 
   Future<ApiResult<void>> withdraw(String applicationId);
+  Future<ApiResult<String?>> getOwnerCv(String applicationId);
 
   Future<ApiResult<MyApplicationPage>> listMine({
     String? status,

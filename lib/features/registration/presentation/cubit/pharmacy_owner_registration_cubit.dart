@@ -198,6 +198,7 @@ class PharmacyOwnerRegistrationCubit
     required String rawPhone,
     String? email,
     RegistrationOtpMethod otpMethod = RegistrationOtpMethod.phone,
+    String? password,
   }) async {
     final trimmedPharmacyName = pharmacyName.trim();
     final trimmedHolderName = licenseHolderName.trim();
@@ -241,6 +242,7 @@ class PharmacyOwnerRegistrationCubit
       address: trimmedAddress,
       email: email?.trim().toLowerCase(),
       otpMethod: otpMethod,
+      password: password,
     );
 
     final result = await _prepareRegistrationUseCase(draft);

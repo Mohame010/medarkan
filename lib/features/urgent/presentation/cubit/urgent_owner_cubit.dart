@@ -1,8 +1,11 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medarkan/core/error/api_result.dart';
+import 'package:medarkan/core/error/failures.dart';
 import 'package:medarkan/core/location/egypt_admin_location.dart';
 import 'package:medarkan/core/location/egypt_location_repository.dart';
+import 'package:medarkan/core/utils/app_logger.dart';
 import 'package:medarkan/features/pharmacies/domain/entities/pharmacy.dart';
 import 'package:medarkan/features/pharmacies/domain/usecases/list_my_pharmacies_use_case.dart';
 import 'package:medarkan/features/urgent/domain/entities/urgent_entities.dart';
@@ -25,6 +28,7 @@ final class UrgentOwnerState extends Equatable {
     this.responsesRequestId,
     this.choosingResponseId,
     this.errorCode,
+    this.debugErrorMessage,
   });
   final UrgentOwnerStatus status;
   final List<Pharmacy> pharmacies;
@@ -38,6 +42,7 @@ final class UrgentOwnerState extends Equatable {
   final String? responsesRequestId;
   final String? choosingResponseId;
   final String? errorCode;
+  final String? debugErrorMessage;
 
   List<UrgentRequest> get urgentRequests =>
       requests.where((request) => !request.isSuccessful).toList();
@@ -58,6 +63,7 @@ final class UrgentOwnerState extends Equatable {
     String? Function()? responsesRequestId,
     String? Function()? choosingResponseId,
     String? Function()? errorCode,
+    String? Function()? debugErrorMessage,
   }) => UrgentOwnerState(
     status: status ?? this.status,
     pharmacies: pharmacies ?? this.pharmacies,
@@ -77,6 +83,9 @@ final class UrgentOwnerState extends Equatable {
         ? this.choosingResponseId
         : choosingResponseId(),
     errorCode: errorCode == null ? this.errorCode : errorCode(),
+    debugErrorMessage: debugErrorMessage == null
+        ? this.debugErrorMessage
+        : debugErrorMessage(),
   );
   @override
   List<Object?> get props => [
@@ -92,6 +101,7 @@ final class UrgentOwnerState extends Equatable {
     responsesRequestId,
     choosingResponseId,
     errorCode,
+    debugErrorMessage,
   ];
 }
 
@@ -113,7 +123,11 @@ class UrgentOwnerCubit extends Cubit<UrgentOwnerState> {
 
   Future<void> load() async {
     emit(
-      state.copyWith(status: UrgentOwnerStatus.loading, errorCode: () => null),
+      state.copyWith(
+        status: UrgentOwnerStatus.loading,
+        errorCode: () => null,
+        debugErrorMessage: () => null,
+      ),
     );
     final cachedHistory = await _history?.read() ?? const <UrgentRequest>[];
     if (!isClosed && cachedHistory.isNotEmpty) {
@@ -135,15 +149,16 @@ class UrgentOwnerCubit extends Cubit<UrgentOwnerState> {
     if (pharmacyResult.isFailure ||
         requestResult.isFailure ||
         (locationsResult?.isFailure ?? false)) {
+      final failure =
+          pharmacyResult.failureOrNull ??
+          requestResult.failureOrNull ??
+          locationsResult?.failureOrNull;
       emit(
         state.copyWith(
           status: UrgentOwnerStatus.error,
           pharmacies: pharmacies,
-          errorCode: () =>
-              pharmacyResult.failureOrNull?.code ??
-              requestResult.failureOrNull?.code ??
-              locationsResult?.failureOrNull?.code ??
-              'unknown',
+          errorCode: () => failure?.code ?? 'unknown',
+          debugErrorMessage: () => _debugFailure(failure),
         ),
       );
       return;
@@ -198,7 +213,13 @@ class UrgentOwnerCubit extends Cubit<UrgentOwnerState> {
   }
 
   Future<void> selectPharmacy(String id) async {
-    emit(state.copyWith(selectedPharmacyId: () => id, errorCode: () => null));
+    emit(
+      state.copyWith(
+        selectedPharmacyId: () => id,
+        errorCode: () => null,
+        debugErrorMessage: () => null,
+      ),
+    );
     final results = await Future.wait([
       _service.entitlements(id),
       _service.overview(id),
@@ -207,12 +228,11 @@ class UrgentOwnerCubit extends Cubit<UrgentOwnerState> {
     final entitlements = results[0].dataOrNull as UrgentEntitlements?;
     final overview = results[1].dataOrNull as UrgentOverview?;
     if (entitlements == null || overview == null) {
+      final failure = results[0].failureOrNull ?? results[1].failureOrNull;
       emit(
         state.copyWith(
-          errorCode: () =>
-              results[0].failureOrNull?.code ??
-              results[1].failureOrNull?.code ??
-              'unknown',
+          errorCode: () => failure?.code ?? 'unknown',
+          debugErrorMessage: () => _debugFailure(failure),
         ),
       );
       return;
@@ -232,12 +252,17 @@ class UrgentOwnerCubit extends Cubit<UrgentOwnerState> {
   }) async {
     final pharmacyId = state.selectedPharmacyId;
     if (pharmacyId == null || state.status == UrgentOwnerStatus.submitting) {
+      AppLogger.warning(
+        'Urgent submit skipped: pharmacyId=$pharmacyId status=${state.status}',
+        tag: 'UrgentOwnerCubit',
+      );
       return;
     }
     emit(
       state.copyWith(
         status: UrgentOwnerStatus.submitting,
         errorCode: () => null,
+        debugErrorMessage: () => null,
       ),
     );
     final result = await _service.create(
@@ -253,10 +278,17 @@ class UrgentOwnerCubit extends Cubit<UrgentOwnerState> {
     );
     if (isClosed) return;
     if (result.isFailure) {
+      final failure = result.failureOrNull;
+      AppLogger.error(
+        'Urgent submit failed: code=${failure?.code} '
+        'type=${failure.runtimeType} message=${failure?.message}',
+        tag: 'UrgentOwnerCubit',
+      );
       emit(
         state.copyWith(
           status: UrgentOwnerStatus.ready,
-          errorCode: () => result.failureOrNull?.code ?? 'unknown',
+          errorCode: () => failure?.code ?? 'unknown',
+          debugErrorMessage: () => _debugFailure(failure),
         ),
       );
       return;
@@ -384,10 +416,16 @@ class UrgentOwnerCubit extends Cubit<UrgentOwnerState> {
       emit(
         state.copyWith(
           errorCode: () => result.failureOrNull?.code ?? 'unknown',
+          debugErrorMessage: () => _debugFailure(result.failureOrNull),
         ),
       );
     } else {
       await load();
     }
+  }
+
+  String? _debugFailure(Failure? failure) {
+    if (!kDebugMode || failure == null) return null;
+    return '${failure.runtimeType}(code: ${failure.code}): ${failure.message}';
   }
 }

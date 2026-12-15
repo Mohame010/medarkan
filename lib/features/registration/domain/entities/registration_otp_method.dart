@@ -1,1 +1,1 @@
-enum RegistrationOtpMethod { phone, email }
+enum RegistrationOtpMethod { phone, email, none }

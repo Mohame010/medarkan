@@ -6,6 +6,7 @@ import 'package:medarkan/features/home/presentation/widgets/home_applications_ta
 import 'package:medarkan/features/home/presentation/widgets/home_feed_tab_view.dart';
 import 'package:medarkan/features/home/presentation/widgets/home_jobs_tab_view.dart';
 import 'package:medarkan/features/home/presentation/widgets/profile_tab_view.dart';
+import 'package:medarkan/features/legal_consultations/presentation/screens/legal_owner_requests_screen.dart';
 
 class HomeScreenBody extends StatelessWidget {
   const HomeScreenBody({
@@ -53,9 +54,12 @@ class HomeScreenBody extends StatelessWidget {
               ),
               HomeJobsTabView(homeState: homeState),
               HomeApplicationsTabView(
-                isPharmacyOwner: homeState.isPharmacyOwner,
+                isPharmacyOwner:
+                    homeState.isPharmacyOwner && !homeState.isPharmacist,
                 isLegalConsultant: homeState.isLegalConsultant,
               ),
+              if (!homeState.isLegalConsultant && homeState.isPharmacist)
+                const LegalOwnerRequestsView(),
               ProfileTabView(
                 profile: profile,
                 homeState: homeState,

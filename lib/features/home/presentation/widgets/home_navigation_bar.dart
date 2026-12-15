@@ -21,6 +21,9 @@ class HomeNavigationBar extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
 
+    final showPharmacistConsultations =
+        !homeState.isLegalConsultant && homeState.isPharmacist;
+
     return ClipRect(
       child: AnimatedAlign(
         alignment: Alignment.topCenter,
@@ -59,23 +62,39 @@ class HomeNavigationBar extends StatelessWidget {
                     ? l10n.homeMyJobsTitle
                     : l10n.navJobs,
               ),
-              NavigationDestination(
-                icon: Icon(
-                  homeState.isLegalConsultant
-                      ? Icons.forum_outlined
-                      : Icons.assignment_outlined,
+              if (showPharmacistConsultations) ...[
+                NavigationDestination(
+                  icon: const Icon(Icons.assignment_outlined),
+                  selectedIcon: const Icon(Icons.assignment_rounded),
+                  label: l10n.applicationsMyTitle,
                 ),
-                selectedIcon: Icon(
-                  homeState.isLegalConsultant
-                      ? Icons.forum_rounded
-                      : Icons.assignment_rounded,
+                NavigationDestination(
+                  icon: const Icon(Icons.gavel_outlined),
+                  selectedIcon: const Icon(Icons.gavel_rounded),
+                  label: l10n.legalOwnerMyRequests,
                 ),
-                label: homeState.isLegalConsultant
-                    ? l10n.legalConsultantMyProposalsTab
-                    : homeState.isPharmacyOwner
-                    ? l10n.legalOwnerMyRequests
-                    : l10n.applicationsMyTitle,
-              ),
+              ] else
+                NavigationDestination(
+                  icon: Icon(
+                    homeState.isLegalConsultant
+                        ? Icons.forum_outlined
+                        : homeState.isPharmacyOwner
+                        ? Icons.gavel_outlined
+                        : Icons.assignment_outlined,
+                  ),
+                  selectedIcon: Icon(
+                    homeState.isLegalConsultant
+                        ? Icons.forum_rounded
+                        : homeState.isPharmacyOwner
+                        ? Icons.gavel_rounded
+                        : Icons.assignment_rounded,
+                  ),
+                  label: homeState.isLegalConsultant
+                      ? l10n.legalConsultantMyProposalsTab
+                      : homeState.isPharmacyOwner
+                      ? l10n.legalOwnerMyRequests
+                      : l10n.applicationsMyTitle,
+                ),
               NavigationDestination(
                 icon: const Icon(Icons.person_outline_rounded),
                 selectedIcon: const Icon(Icons.person_rounded),

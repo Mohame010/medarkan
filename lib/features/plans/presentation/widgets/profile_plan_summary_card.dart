@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:medarkan/core/config/trial_mode_config.dart';
 import 'package:medarkan/core/l10n/l10n.dart';
 import 'package:medarkan/core/payments/online_payments_availability.dart';
 import 'package:medarkan/core/router/app_routes.dart';
@@ -17,13 +18,21 @@ class ProfilePlanSummaryCard extends StatefulWidget {
 }
 
 class _ProfilePlanSummaryCardState extends State<ProfilePlanSummaryCard> {
-  late final Future<bool> _onlinePaymentsEnabled;
+  late final Future<bool> _shouldShowPlans;
 
   @override
   void initState() {
     super.initState();
-    _onlinePaymentsEnabled = OnlinePaymentsAvailability.isEnabled();
+    _shouldShowPlans = _checkAvailability();
     context.read<MyApplicationsCubit>().refreshEntitlements();
+  }
+
+  Future<bool> _checkAvailability() async {
+    final results = await Future.wait([
+      OnlinePaymentsAvailability.isEnabled(),
+      TrialModeConfig.isEnabled(),
+    ]);
+    return results[0] && !results[1];
   }
 
   Future<void> _retry() async {
@@ -35,7 +44,7 @@ class _ProfilePlanSummaryCardState extends State<ProfilePlanSummaryCard> {
 
   @override
   Widget build(BuildContext context) => FutureBuilder<bool>(
-    future: _onlinePaymentsEnabled,
+    future: _shouldShowPlans,
     builder: (context, snapshot) {
       if (snapshot.data != true) return const SizedBox.shrink();
       return BlocBuilder<PlansCubit, PlansState>(
@@ -216,8 +225,14 @@ class _ProfilePlanSummaryCardState extends State<ProfilePlanSummaryCard> {
   }
 
   static int _used(ActivePlanSubscription plan) =>
-      plan.applicationsUsed + plan.urgentUsed + plan.proposalsUsed;
+      plan.applicationsUsed +
+      plan.urgentUsed +
+      plan.proposalsUsed +
+      plan.legalConsultationsUsed;
 
   static int _limit(ActivePlanSubscription plan) =>
-      plan.applicationsLimit + plan.urgentLimit + plan.proposalsLimit;
+      plan.applicationsLimit +
+      plan.urgentLimit +
+      plan.proposalsLimit +
+      plan.legalConsultationsLimit;
 }

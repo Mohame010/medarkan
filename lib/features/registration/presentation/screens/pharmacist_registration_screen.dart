@@ -5,6 +5,9 @@ import 'package:medarkan/core/l10n/l10n.dart';
 import 'package:medarkan/core/router/app_routes.dart';
 import 'package:medarkan/core/theme/app_spacing.dart';
 import 'package:medarkan/core/utils/phone_normalizer.dart';
+import 'package:medarkan/core/utils/password_policy.dart';
+import 'package:medarkan/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:medarkan/features/registration/presentation/widgets/registration_password_fields.dart';
 import 'package:medarkan/core/widgets/app_button.dart';
 import 'package:medarkan/core/widgets/app_snack_bar.dart';
 import 'package:medarkan/core/widgets/screen_wrapper.dart';
@@ -28,6 +31,9 @@ class _PharmacistRegistrationScreenState
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
+  bool _passwordError = false;
   final _emailFocusNode = FocusNode();
   late final Map<String, GlobalKey> _fieldKeys = {
     'name': GlobalKey(),
@@ -46,11 +52,19 @@ class _PharmacistRegistrationScreenState
     _nameController.dispose();
     _phoneController.dispose();
     _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
     _emailFocusNode.dispose();
     super.dispose();
   }
 
   Future<void> _submit(PharmacistRegistrationCubit cubit) async {
+    if (!PasswordPolicy.isValid(_passwordController.text) ||
+        _passwordController.text != _confirmPasswordController.text) {
+      setState(() => _passwordError = true);
+      return;
+    }
+    setState(() => _passwordError = false);
     final isValid = cubit.validateFields(
       fullName: _nameController.text,
       rawPhone: _phoneController.text,
@@ -73,7 +87,11 @@ class _PharmacistRegistrationScreenState
       return;
     }
 
-    final method = await showRegistrationOtpMethodSheet(context);
+    final method = await showRegistrationOtpMethodSheet(
+      context,
+      password: _passwordController.text,
+      confirmation: _confirmPasswordController.text,
+    );
     if (!mounted || method == null) return;
     final email = _emailController.text.trim().toLowerCase();
     if (method == RegistrationOtpMethod.email && email.isEmpty) {
@@ -87,6 +105,7 @@ class _PharmacistRegistrationScreenState
       rawPhone: _phoneController.text,
       email: email.isEmpty ? null : email,
       otpMethod: method,
+      password: _passwordController.text,
     );
   }
 
@@ -137,6 +156,12 @@ class _PharmacistRegistrationScreenState
     >(
       listener: (context, state) {
         if (state.status == RegistrationFormStatus.success) {
+          if (_otpMethod == RegistrationOtpMethod.none) {
+            context.read<AuthCubit>().refreshRoles().then((_) {
+              if (context.mounted) context.go(AppRoutes.home);
+            });
+            return;
+          }
           final normalized = PhoneNormalizer.normalize(_phoneController.text);
           final email = _emailController.text.trim().toLowerCase();
           if (_otpMethod == RegistrationOtpMethod.email && email.isNotEmpty) {
@@ -182,16 +207,25 @@ class _PharmacistRegistrationScreenState
               ),
             ],
           ),
-          child: PharmacistFormFields(
-            state: state,
-            cubit: cubit,
-            nameController: _nameController,
-            phoneController: _phoneController,
-            emailController: _emailController,
-            emailFocusNode: _emailFocusNode,
-            fieldKeys: _fieldKeys,
-            highlightedField: _highlightedField,
-            resolveError: (k) => _resolveErrorMessage(context, k),
+          child: Column(
+            children: [
+              PharmacistFormFields(
+                state: state,
+                cubit: cubit,
+                nameController: _nameController,
+                phoneController: _phoneController,
+                emailController: _emailController,
+                emailFocusNode: _emailFocusNode,
+                fieldKeys: _fieldKeys,
+                highlightedField: _highlightedField,
+                resolveError: (k) => _resolveErrorMessage(context, k),
+              ),
+              RegistrationPasswordFields(
+                password: _passwordController,
+                confirmPassword: _confirmPasswordController,
+                invalid: _passwordError,
+              ),
+            ],
           ),
         );
       },

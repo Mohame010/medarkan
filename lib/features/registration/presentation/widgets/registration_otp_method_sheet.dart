@@ -2,10 +2,35 @@ import 'package:flutter/material.dart';
 import 'package:medarkan/core/l10n/l10n.dart';
 import 'package:medarkan/core/theme/app_spacing.dart';
 import 'package:medarkan/features/registration/domain/entities/registration_otp_method.dart';
+import 'package:medarkan/core/di/injection_container.dart';
+import 'package:medarkan/core/widgets/app_snack_bar.dart';
+import 'package:medarkan/features/auth/domain/usecases/get_otp_availability_use_case.dart';
+import 'package:medarkan/core/utils/password_policy.dart';
 
 Future<RegistrationOtpMethod?> showRegistrationOtpMethodSheet(
-  BuildContext context,
-) {
+  BuildContext context, {
+  required String password,
+  required String confirmation,
+}) async {
+  final result = await sl<GetOtpAvailabilityUseCase>()();
+  if (!context.mounted) return null;
+  final availability = result.dataOrNull;
+  if (availability == null) {
+    AppSnackBar.error(context, context.l10n.networkError);
+    return null;
+  }
+  if (!PasswordPolicy.isValid(password) || password != confirmation) {
+    return RegistrationOtpMethod.none;
+  }
+  if (!availability.whatsApp && !availability.email) {
+    return RegistrationOtpMethod.none;
+  }
+  if (availability.whatsApp && !availability.email) {
+    return RegistrationOtpMethod.phone;
+  }
+  if (!availability.whatsApp && availability.email) {
+    return RegistrationOtpMethod.email;
+  }
   final theme = Theme.of(context);
   return showModalBottomSheet<RegistrationOtpMethod>(
     context: context,
@@ -80,7 +105,10 @@ class _MethodTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  Text(
+                    title,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(subtitle),
                 ],

@@ -28,9 +28,7 @@ void main() {
       ..handlePayload(newApplicationPayload())
       ..handlePayload(newApplicationPayload());
 
-    verify(
-      () => router.push<Object?>(AppRoutes.notifications),
-    ).called(1);
+    verify(() => router.push<Object?>(AppRoutes.notifications)).called(1);
     verify(
       () => router.push<Object?>(AppRoutes.ownerApplicationsLocation(jobId)),
     ).called(1);
@@ -167,6 +165,10 @@ void main() {
       'entity_id': requestId,
       'request_id': requestId,
     });
-    verify(() => router.push<Object?>(AppRoutes.urgentOwner)).called(1);
+    verify(
+      () => router.push<Object?>(
+        AppRoutes.urgentOwnerApplicantsLocation(requestId),
+      ),
+    ).called(1);
   });
 }

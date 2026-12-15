@@ -98,7 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneLoginSubtitle =>
-      'Enter your Egyptian mobile number to receive a verification code';
+      'Enter your Egyptian mobile number and password to sign in';
 
   @override
   String get phoneInputLabel => 'Mobile number';
@@ -120,7 +120,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emailLoginSubtitle =>
-      'Enter your email address to receive a verification code';
+      'Enter your email address and password to sign in';
 
   @override
   String get emailInputLabel => 'Email address';
@@ -2448,6 +2448,154 @@ class AppLocalizationsEn extends AppLocalizations {
   String get applicationsPhoneLabel => 'Contact phone';
 
   @override
+  String get applicationsCvLabel => 'CV link (optional)';
+
+  @override
+  String get applicationsCvDriveHint =>
+      'Add a Google Drive file link and allow anyone with the link to view it.';
+
+  @override
+  String get applicationsCvInvalid =>
+      'Enter a valid and safe Google Drive file link.';
+
+  @override
+  String get applicationsCvOpen => 'View CV';
+
+  @override
+  String get applicationsCvUnavailable =>
+      'The CV could not be opened. Try again.';
+
+  @override
+  String get careerTitle => 'Career consultations';
+
+  @override
+  String get careerAdminTitle => 'Career consultation requests';
+
+  @override
+  String get careerCreate => 'Request a career consultation';
+
+  @override
+  String get careerEmpty => 'No consultation requests yet.';
+
+  @override
+  String get careerQuotaExhausted =>
+      'Your consultation allowance is used up. Choose a plan for more.';
+
+  @override
+  String get careerRequestFailed =>
+      'The request could not be completed. Try again.';
+
+  @override
+  String get careerOwnerRole => 'Pharmacy owner';
+
+  @override
+  String get careerPharmacistRole => 'Pharmacist';
+
+  @override
+  String get careerSubmitted => 'Request received';
+
+  @override
+  String get careerReceived => 'Accepted by the team';
+
+  @override
+  String get careerCompleted => 'Completed';
+
+  @override
+  String get careerTeamMessage => 'Message from the Med Arkan career team';
+
+  @override
+  String get careerByPhone => 'Completed by phone call';
+
+  @override
+  String get careerByMessage => 'Completed by in-app message';
+
+  @override
+  String get careerManage => 'Manage consultation';
+
+  @override
+  String get careerRate => 'Rate consultation';
+
+  @override
+  String get careerRatePrompt =>
+      'Your career consultation is complete. Rate the service now.';
+
+  @override
+  String careerRated(int stars) {
+    return 'Rating: $stars of 5';
+  }
+
+  @override
+  String get careerRequestAs => 'Request as';
+
+  @override
+  String get careerSubject => 'Consultation title';
+
+  @override
+  String get careerDescription => 'Describe your request';
+
+  @override
+  String get careerInvalidText =>
+      'Use standard letters, numbers, and punctuation within the length limit.';
+
+  @override
+  String get careerSend => 'Send';
+
+  @override
+  String get careerCompletionMethod => 'How the consultation was delivered';
+
+  @override
+  String get careerMarkReceived => 'Mark received';
+
+  @override
+  String get careerMarkCompleted => 'Mark completed';
+
+  @override
+  String get careerReviewOptional =>
+      'Your feedback (optional, up to 500 characters)';
+
+  @override
+  String get careerInvalidReview =>
+      'Choose stars and use standard characters for your feedback.';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get passwordHint => 'Enter password';
+
+  @override
+  String get passwordCreateHint => 'At least 8 characters';
+
+  @override
+  String get passwordConfirmLabel => 'Confirm password';
+
+  @override
+  String get passwordConfirmHint => 'Re-enter password';
+
+  @override
+  String get passwordShowTooltip => 'Show password';
+
+  @override
+  String get passwordHideTooltip => 'Hide password';
+
+  @override
+  String get passwordRequired => 'Please enter your password';
+
+  @override
+  String get passwordInvalid =>
+      'Use 8 to 72 characters without control characters.';
+
+  @override
+  String get passwordMismatch => 'Make sure the passwords match.';
+
+  @override
+  String get passwordLogin => 'Sign in with password';
+
+  @override
+  String get passwordCredentialsInvalid =>
+      'The phone, email, or password is incorrect.';
+
+  @override
   String get applicationsPhoneHelper =>
       'Optional if your account already has a phone number.';
 
@@ -3104,6 +3252,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get urgentMyRequests => 'My urgent requests';
+
+  @override
+  String get urgentOwnerApplicantsTitle => 'Applicants for urgent requests';
+
+  @override
+  String get urgentOwnerApplicantsShowMore => 'Show more';
+
+  @override
+  String get urgentOwnerApplicantsEmpty =>
+      'No pharmacists have applied to this request yet.';
 
   @override
   String get urgentSuccessfulRequests => 'My successful requests';
@@ -3859,8 +4017,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You cannot access this professional request.';
 
   @override
-  String get legalServiceNotVerified =>
-      'Verify your professional identity first.';
+  String get legalServiceNotVerified => 'Verify your identity first.';
 
   @override
   String get legalServiceCredentialExpired =>
@@ -3990,6 +4147,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalSpecialtyGeneralCivil => 'General civil matters';
+
+  @override
+  String get legalSpecialtyCvWriting => 'CV writing';
+
+  @override
+  String get legalSpecialtyCareerAdvice => 'Career advice';
 
   @override
   String get legalSpecialtyOther => 'Other';
@@ -4460,6 +4623,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String planConsultationsFeature(int count) {
+    return '$count professional consultations';
+  }
+
+  @override
+  String planConsultationsUsage(int used, int limit) {
+    return 'Professional consultations: $used of $limit';
+  }
+
+  @override
   String planRemainingApplications(int remaining, int total) {
     return '$remaining of $total applications left';
   }
@@ -4594,4 +4767,54 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyPolicySubtitle =>
       'Learn how your data is protected inside the app';
+
+  @override
+  String get legalErrorAlreadyReviewed =>
+      'You have already reviewed this consultation.';
+
+  @override
+  String get legalErrorReviewNotAllowed =>
+      'Reviews are only allowed after the consultation is completed.';
+
+  @override
+  String get adminLegalTitle => 'Legal consultations';
+
+  @override
+  String get adminLegalRequesterTitle => 'Requester details';
+
+  @override
+  String get adminLegalAcceptAction => 'Accept consultation';
+
+  @override
+  String get adminLegalCompleteAction => 'Complete consultation';
+
+  @override
+  String get adminLegalCompleteConfirm =>
+      'Did you contact the requester and finish the consultation? A rating notification will be sent to them.';
+
+  @override
+  String get adminLegalAcceptedSuccess => 'Consultation accepted.';
+
+  @override
+  String get adminLegalCompletedSuccess =>
+      'Consultation completed and rating prompt sent.';
+
+  @override
+  String get adminLegalEmptyTitle => 'No consultations';
+
+  @override
+  String get adminLegalEmptyBody =>
+      'Published consultation requests will appear here.';
+
+  @override
+  String get adminLegalStatusAccepted => 'Accepted';
+
+  @override
+  String get adminLegalRatingTitle => 'Requester rating';
+
+  @override
+  String get legalOwnerFilterAll => 'All';
+
+  @override
+  String get legalOwnerReviewSubmitted => 'Your review has been submitted.';
 }

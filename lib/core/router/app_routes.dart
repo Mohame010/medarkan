@@ -32,11 +32,15 @@ abstract final class AppRoutes {
   static const String legalOwnerRequests = '/legal/owner/requests';
   static const String legalOwnerCreate = '/legal/owner/new';
   static const String legalOwnerRequest = '/legal/owner/requests/:requestId';
+  static const String legalOwnerReview =
+      '/legal/owner/requests/:requestId/review';
   static const String legalDirectory = '/legal/directory';
   static const String legalDirectoryConsultant =
       '/legal/directory/:consultantId';
   static String legalOwnerRequestLocation(String id) =>
       '/legal/owner/requests/$id';
+  static String legalOwnerReviewLocation(String id) =>
+      '/legal/owner/requests/$id/review';
   static String legalDirectoryConsultantLocation(String id) =>
       '/legal/directory/$id';
   static String legalRequestLocation(String id) => '/legal/requests/$id';
@@ -75,9 +79,15 @@ abstract final class AppRoutes {
   static String seekerJobDetailsLocation(String id) => '/browse-jobs/$id';
   static const String myApplications = '/applications';
   static const String plans = '/plans';
+  static const String careerConsultations = '/career-consultations';
+  static const String adminCareerConsultations = '/admin/career-consultations';
   static const String savedJobs = '/saved-jobs';
   static const String urgentRequests = '/urgent-requests';
   static const String urgentOwner = '/urgent-owner';
+  static const String urgentOwnerApplicants =
+      '/urgent-owner/:requestId/applicants';
+  static String urgentOwnerApplicantsLocation(String id) =>
+      '/urgent-owner/$id/applicants';
   static const String urgentResponses = '/urgent-responses';
   static const String adminMfa = '/admin/mfa';
   static const String adminQueue = '/admin/queue';
@@ -86,6 +96,7 @@ abstract final class AppRoutes {
   static const String adminConsultantReview =
       '/admin/consultant-review/:requestId';
   static const String adminUrgentPayments = '/admin/urgent-payments';
+  static const String adminLegalConsultations = '/admin/legal-consultations';
   static String adminReviewLocation(String requestId) =>
       '/admin/review/$requestId';
   static String adminPharmacyReviewLocation(String requestId) =>

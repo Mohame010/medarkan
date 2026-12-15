@@ -92,6 +92,7 @@ class InternRegistrationCubit extends Cubit<InternRegistrationState> {
     required String rawPhone,
     String? email,
     RegistrationOtpMethod otpMethod = RegistrationOtpMethod.phone,
+    String? password,
   }) async {
     final trimmedName = fullName.trim();
     final normalizedPhone = PhoneNormalizer.normalize(rawPhone);
@@ -164,6 +165,7 @@ class InternRegistrationCubit extends Cubit<InternRegistrationState> {
       graduationYear: state.selectedGraduationYear!,
       email: email?.trim().toLowerCase(),
       otpMethod: otpMethod,
+      password: password,
     );
 
     final result = await _prepareRegistrationUseCase(draft);

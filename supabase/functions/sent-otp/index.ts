@@ -56,6 +56,11 @@ Deno.serve(async (req) => {
     const shouldCreateUser = body.shouldCreateUser === true;
     if (!phone || !["send", "resend"].includes(action)) return json({ error: "invalid_otp_request" }, 400);
     const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
+    const { data: otpFlag, error: otpFlagError } = await admin.from('app_config')
+      .select('value_en').eq('key', 'otp_whatsapp_enabled').maybeSingle();
+    if (otpFlagError || otpFlag?.value_en !== 'true') {
+      return json({ error: 'otp_disabled', code: 'otp_disabled' }, 503);
+    }
     const user = await findUser(admin, phone);
     if (action === "send" && shouldCreateUser && user) return json({ error: "phone_already_registered", code: "already_registered" }, 409);
     if (action === "send" && !shouldCreateUser && !user) return json({ error: "phone_not_registered", code: "user_not_found" }, 404);

@@ -65,7 +65,10 @@ class UniversitySearchField extends StatelessWidget {
 }
 
 class _UniversityPicker extends StatefulWidget {
-  const _UniversityPicker({required this.universities, required this.languageCode});
+  const _UniversityPicker({
+    required this.universities,
+    required this.languageCode,
+  });
 
   final List<University> universities;
   final String languageCode;
@@ -85,7 +88,8 @@ class _UniversityPickerState extends State<_UniversityPicker> {
     _searchController.addListener(_onSearchChanged);
   }
 
-  void _onSearchChanged() => setState(() => _query = _searchController.text.trim().toLowerCase());
+  void _onSearchChanged() =>
+      setState(() => _query = _searchController.text.trim().toLowerCase());
 
   @override
   void dispose() {
@@ -96,20 +100,32 @@ class _UniversityPickerState extends State<_UniversityPicker> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = widget.universities.where((university) {
-      final name = university.localizedName(widget.languageCode).toLowerCase();
-      return _query.isEmpty || name.contains(_query);
-    }).toList(growable: false);
+    final filtered = widget.universities
+        .where((university) {
+          final name = university
+              .localizedName(widget.languageCode)
+              .toLowerCase();
+          return _query.isEmpty || name.contains(_query);
+        })
+        .toList(growable: false);
 
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.lg),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.sm,
+          AppSpacing.lg,
+          AppSpacing.lg,
+        ),
         child: SizedBox(
           height: MediaQuery.sizeOf(context).height * 0.72,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(context.l10n.universityLabel, style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                context.l10n.universityLabel,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               const SizedBox(height: AppSpacing.sm),
               TextField(
                 controller: _searchController,
@@ -121,7 +137,9 @@ class _UniversityPickerState extends State<_UniversityPicker> {
                   suffixIcon: _query.isEmpty
                       ? null
                       : IconButton(
-                          tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).deleteButtonTooltip,
                           onPressed: _searchController.clear,
                           icon: const Icon(Icons.clear),
                         ),
@@ -139,7 +157,9 @@ class _UniversityPickerState extends State<_UniversityPicker> {
                             key: ValueKey(university.id),
                             minVerticalPadding: AppSpacing.sm,
                             leading: const Icon(Icons.school_outlined),
-                            title: Text(university.localizedName(widget.languageCode)),
+                            title: Text(
+                              university.localizedName(widget.languageCode),
+                            ),
                             onTap: () => Navigator.pop(context, university),
                           );
                         },

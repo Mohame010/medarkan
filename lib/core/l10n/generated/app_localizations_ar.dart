@@ -95,7 +95,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get phoneLoginSubtitle =>
-      'أدخل رقم هاتفك المحمول المصري لاستلام رمز التحقق';
+      'أدخل رقم هاتفك المحمول المصري وكلمة السر لتسجيل الدخول';
 
   @override
   String get phoneInputLabel => 'رقم الهاتف المحمول';
@@ -116,7 +116,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emailLoginTitle => 'تسجيل الدخول بالبريد';
 
   @override
-  String get emailLoginSubtitle => 'أدخل بريدك الإلكتروني لاستلام رمز التحقق';
+  String get emailLoginSubtitle =>
+      'أدخل بريدك الإلكتروني وكلمة السر لتسجيل الدخول';
 
   @override
   String get emailInputLabel => 'البريد الإلكتروني';
@@ -2410,6 +2411,151 @@ class AppLocalizationsAr extends AppLocalizations {
   String get applicationsPhoneLabel => 'رقم التواصل';
 
   @override
+  String get applicationsCvLabel => 'رابط السيرة الذاتية (اختياري)';
+
+  @override
+  String get applicationsCvDriveHint =>
+      'أضف رابط السيرة الذاتية من Google Drive مع إتاحة العرض لمن لديه الرابط.';
+
+  @override
+  String get applicationsCvInvalid =>
+      'أدخل رابط ملف Google Drive صحيحًا وآمنًا.';
+
+  @override
+  String get applicationsCvOpen => 'عرض السيرة الذاتية';
+
+  @override
+  String get applicationsCvUnavailable =>
+      'تعذر فتح السيرة الذاتية. حاول مرة أخرى.';
+
+  @override
+  String get careerTitle => 'الاستشارات المهنية';
+
+  @override
+  String get careerAdminTitle => 'طلبات الاستشارات المهنية';
+
+  @override
+  String get careerCreate => 'طلب استشارة مهنية';
+
+  @override
+  String get careerEmpty => 'لا توجد طلبات استشارة حتى الآن.';
+
+  @override
+  String get careerQuotaExhausted =>
+      'انتهت حصتك من الاستشارات. اختر باقة لطلب المزيد.';
+
+  @override
+  String get careerRequestFailed => 'تعذر تنفيذ الطلب. حاول مرة أخرى.';
+
+  @override
+  String get careerOwnerRole => 'صاحب صيدلية';
+
+  @override
+  String get careerPharmacistRole => 'صيدلي';
+
+  @override
+  String get careerSubmitted => 'تم وصول الاستشارة';
+
+  @override
+  String get careerReceived => 'تم استلامها';
+
+  @override
+  String get careerCompleted => 'تم الانتهاء';
+
+  @override
+  String get careerTeamMessage => 'رسالة من فريق استشارات ميد أركان';
+
+  @override
+  String get careerByPhone => 'تمت بمكالمة هاتفية';
+
+  @override
+  String get careerByMessage => 'تمت برسالة داخل التطبيق';
+
+  @override
+  String get careerManage => 'إدارة الاستشارة';
+
+  @override
+  String get careerRate => 'تقييم الاستشارة';
+
+  @override
+  String get careerRatePrompt => 'اكتملت استشارتك المهنية. قيّم الخدمة الآن.';
+
+  @override
+  String careerRated(int stars) {
+    return 'التقييم: $stars من 5';
+  }
+
+  @override
+  String get careerRequestAs => 'أطلب بصفتي';
+
+  @override
+  String get careerSubject => 'عنوان الاستشارة';
+
+  @override
+  String get careerDescription => 'وصف الطلب';
+
+  @override
+  String get careerInvalidText =>
+      'استخدم حروفًا وأرقامًا وعلامات ترقيم معتادة فقط، والتزم بالطول المحدد.';
+
+  @override
+  String get careerSend => 'إرسال';
+
+  @override
+  String get careerCompletionMethod => 'طريقة تقديم الاستشارة';
+
+  @override
+  String get careerMarkReceived => 'تأكيد الاستلام';
+
+  @override
+  String get careerMarkCompleted => 'تحديد كمكتملة';
+
+  @override
+  String get careerReviewOptional => 'رأيك في الخدمة (اختياري، حتى 500 حرف)';
+
+  @override
+  String get careerInvalidReview =>
+      'اختر عدد النجوم واكتب رأيًا بحروف وعلامات معتادة.';
+
+  @override
+  String get passwordLabel => 'كلمة السر';
+
+  @override
+  String get passwordHint => 'أدخل كلمة السر';
+
+  @override
+  String get passwordCreateHint => '8 أحرف على الأقل';
+
+  @override
+  String get passwordConfirmLabel => 'تأكيد كلمة السر';
+
+  @override
+  String get passwordConfirmHint => 'أعد إدخال كلمة السر';
+
+  @override
+  String get passwordShowTooltip => 'إظهار كلمة السر';
+
+  @override
+  String get passwordHideTooltip => 'إخفاء كلمة السر';
+
+  @override
+  String get passwordRequired => 'يرجى إدخال كلمة السر';
+
+  @override
+  String get passwordInvalid =>
+      'كلمة السر يجب أن تكون من 8 إلى 72 حرفًا بدون رموز تحكم.';
+
+  @override
+  String get passwordMismatch => 'تأكد أن كلمتي السر متطابقتان.';
+
+  @override
+  String get passwordLogin => 'تسجيل الدخول بكلمة السر';
+
+  @override
+  String get passwordCredentialsInvalid =>
+      'رقم الهاتف أو البريد الإلكتروني أو كلمة السر غير صحيحة.';
+
+  @override
   String get applicationsPhoneHelper =>
       'اختياري إذا كان رقم الهاتف مسجلًا في حسابك.';
 
@@ -3045,6 +3191,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get urgentMyRequests => 'طلباتي العاجلة';
+
+  @override
+  String get urgentOwnerApplicantsTitle => 'المتقدمون للطلبات العاجلة';
+
+  @override
+  String get urgentOwnerApplicantsShowMore => 'عرض المزيد';
+
+  @override
+  String get urgentOwnerApplicantsEmpty => 'لم يتقدم أي صيدلي لهذا الطلب بعد.';
 
   @override
   String get urgentSuccessfulRequests => 'طلباتي الناجحة';
@@ -3777,7 +3932,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get legalServiceForbidden => 'لا يمكنك الوصول إلى هذا الطلب.';
 
   @override
-  String get legalServiceNotVerified => 'وثّق هويتك النقابية أولًا.';
+  String get legalServiceNotVerified => 'يلزم توثيق الهوية أولًا.';
 
   @override
   String get legalServiceCredentialExpired => 'جدّد توثيق القيد لتقديم العروض.';
@@ -3898,6 +4053,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get legalSpecialtyGeneralCivil => 'المجال المدني العام';
+
+  @override
+  String get legalSpecialtyCvWriting => 'عمل سيرة ذاتية (CV)';
+
+  @override
+  String get legalSpecialtyCareerAdvice => 'نصيحة في الكارير';
 
   @override
   String get legalSpecialtyOther => 'أخرى';
@@ -4362,6 +4523,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String planConsultationsFeature(int count) {
+    return '$count استشارة مهنية';
+  }
+
+  @override
+  String planConsultationsUsage(int used, int limit) {
+    return 'الاستشارات المهنية: $used من $limit';
+  }
+
+  @override
   String planRemainingApplications(int remaining, int total) {
     return 'متبقي $remaining من $total تقديم';
   }
@@ -4492,4 +4663,53 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get privacyPolicySubtitle =>
       'اطّلع على طريقة حماية بياناتك داخل التطبيق';
+
+  @override
+  String get legalErrorAlreadyReviewed =>
+      'تم إرسال تقييمك لهذه الاستشارة مسبقًا.';
+
+  @override
+  String get legalErrorReviewNotAllowed =>
+      'يمكن التقييم بعد إكمال الاستشارة فقط.';
+
+  @override
+  String get adminLegalTitle => 'الاستشارات القانونية';
+
+  @override
+  String get adminLegalRequesterTitle => 'بيانات طالب الاستشارة';
+
+  @override
+  String get adminLegalAcceptAction => 'قبول الاستشارة';
+
+  @override
+  String get adminLegalCompleteAction => 'إنهاء الاستشارة';
+
+  @override
+  String get adminLegalCompleteConfirm =>
+      'هل تم التواصل مع طالب الاستشارة وإنهاء الاستشارة؟ سيتم إرسال إشعار تقييم له.';
+
+  @override
+  String get adminLegalAcceptedSuccess => 'تم قبول الاستشارة.';
+
+  @override
+  String get adminLegalCompletedSuccess =>
+      'تم إنهاء الاستشارة وإرسال طلب التقييم.';
+
+  @override
+  String get adminLegalEmptyTitle => 'لا توجد استشارات';
+
+  @override
+  String get adminLegalEmptyBody => 'ستظهر طلبات الاستشارات المنشورة هنا.';
+
+  @override
+  String get adminLegalStatusAccepted => 'مقبولة';
+
+  @override
+  String get adminLegalRatingTitle => 'تقييم طالب الاستشارة';
+
+  @override
+  String get legalOwnerFilterAll => 'الكل';
+
+  @override
+  String get legalOwnerReviewSubmitted => 'تم إرسال تقييمك بنجاح.';
 }

@@ -13,6 +13,7 @@ import 'package:medarkan/features/home/presentation/widgets/home_action_card.dar
 import 'package:medarkan/features/home/presentation/widgets/home_job_activity_sections.dart';
 import 'package:medarkan/features/home/presentation/widgets/home_jobs_section.dart';
 import 'package:medarkan/features/home/presentation/widgets/home_urgent_section.dart';
+import 'package:medarkan/features/home/presentation/widgets/home_urgent_applicants_section.dart';
 import 'package:medarkan/features/jobs/presentation/cubit/job_list_cubit.dart';
 import 'package:medarkan/features/jobs/presentation/cubit/job_list_state.dart';
 import 'package:medarkan/features/jobs/presentation/cubit/saved_jobs_cubit.dart';
@@ -33,6 +34,8 @@ class HomeJobsTabView extends StatefulWidget {
 }
 
 class _HomeJobsTabViewState extends State<HomeJobsTabView> {
+  int _urgentRefreshToken = 0;
+
   @override
   void initState() {
     super.initState();
@@ -52,8 +55,7 @@ class _HomeJobsTabViewState extends State<HomeJobsTabView> {
         oldWidget.homeState.isPharmacyOwner &&
         !oldWidget.homeState.isLegalConsultant;
     final isShowingOwnerJobs =
-        widget.homeState.isPharmacyOwner &&
-        !widget.homeState.isLegalConsultant;
+        widget.homeState.isPharmacyOwner && !widget.homeState.isLegalConsultant;
     if (isShowingOwnerJobs && !wasShowingOwnerJobs) {
       final cubit = context.read<JobListCubit>();
       if (cubit.state.status == JobListStatus.initial) {
@@ -75,6 +77,9 @@ class _HomeJobsTabViewState extends State<HomeJobsTabView> {
     }
     if (futures.isNotEmpty) {
       await Future.wait(futures);
+    }
+    if (mounted && widget.homeState.isPharmacyOwner) {
+      setState(() => _urgentRefreshToken++);
     }
   }
 
@@ -163,7 +168,15 @@ class _HomeJobsTabViewState extends State<HomeJobsTabView> {
                             title: l10n.urgentOwnerTitle,
                             subtitle: l10n.urgentOwnerSubtitle,
                             tone: AppTone.warning,
-                            onTap: () => context.push(AppRoutes.urgentOwner),
+                            onTap: () async {
+                              await context.push(AppRoutes.urgentOwner);
+                              if (mounted) {
+                                setState(() => _urgentRefreshToken++);
+                              }
+                            },
+                          ),
+                          HomeUrgentApplicantsSection(
+                            key: ValueKey(_urgentRefreshToken),
                           ),
                           if (showFilters) ...[
                             const SizedBox(height: AppSpacing.xxl),

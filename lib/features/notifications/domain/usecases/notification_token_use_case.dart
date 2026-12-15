@@ -49,7 +49,8 @@ class NotificationTokenUseCase {
     if (rolesResult.isFailure) {
       return ApiResult.failure(rolesResult.failureOrNull!);
     }
-    final isPharmacist = rolesResult.dataOrNull?.contains('pharmacist') ?? false;
+    final isPharmacist =
+        rolesResult.dataOrNull?.contains('pharmacist') ?? false;
     return isPharmacist
         ? _deviceRepository.subscribeToTopic(urgentRequestsTopic)
         : _deviceRepository.unsubscribeFromTopic(urgentRequestsTopic);

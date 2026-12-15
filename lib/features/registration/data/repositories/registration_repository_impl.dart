@@ -26,8 +26,12 @@ class RegistrationRepositoryImpl implements RegistrationRepository {
     } on SocketException catch (e) {
       AppLogger.warning('Network failure on is_phone_registered', error: e);
       return const ApiResult.failure(NetworkFailure());
-    } catch (e) {
-      AppLogger.error('Unexpected error on is_phone_registered', error: e);
+    } catch (e, st) {
+      AppLogger.error(
+        'Unexpected error on is_phone_registered',
+        error: e,
+        stackTrace: st,
+      );
       return ApiResult.failure(UnknownFailure(message: e.toString()));
     }
   }
@@ -54,8 +58,12 @@ class RegistrationRepositoryImpl implements RegistrationRepository {
     } on SocketException catch (e) {
       AppLogger.warning('Network failure on register_practitioner', error: e);
       return const ApiResult.failure(NetworkFailure());
-    } catch (e) {
-      AppLogger.error('Unexpected error on register_practitioner', error: e);
+    } catch (e, st) {
+      AppLogger.error(
+        'Unexpected error on register_practitioner',
+        error: e,
+        stackTrace: st,
+      );
       return ApiResult.failure(UnknownFailure(message: e.toString()));
     }
   }
@@ -86,8 +94,12 @@ class RegistrationRepositoryImpl implements RegistrationRepository {
     } on SocketException catch (e) {
       AppLogger.warning('Network failure on register_pharmacy_owner', error: e);
       return const ApiResult.failure(NetworkFailure());
-    } catch (e) {
-      AppLogger.error('Unexpected error on register_pharmacy_owner', error: e);
+    } catch (e, st) {
+      AppLogger.error(
+        'Unexpected error on register_pharmacy_owner',
+        error: e,
+        stackTrace: st,
+      );
       return ApiResult.failure(UnknownFailure(message: e.toString()));
     }
   }
@@ -121,9 +133,15 @@ class RegistrationRepositoryImpl implements RegistrationRepository {
           code: _extractErrorCode(error),
         ),
       );
-    } on SocketException {
+    } on SocketException catch (e) {
+      AppLogger.warning('Network failure on register_legal_consultant', error: e);
       return const ApiResult.failure(NetworkFailure());
-    } catch (_) {
+    } catch (e, st) {
+      AppLogger.error(
+        'Unexpected error on register_legal_consultant',
+        error: e,
+        stackTrace: st,
+      );
       return const ApiResult.failure(UnknownFailure());
     }
   }

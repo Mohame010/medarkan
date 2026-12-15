@@ -142,6 +142,7 @@ class _SeekerJobDetailsScreenState extends State<SeekerJobDetailsScreen> {
     if (submission != null && context.mounted) {
       context.read<SeekerJobDetailsCubit>().apply(
         contactPhone: submission.phone,
+        cvUrl: submission.cvUrl,
         answers: submission.answers,
       );
     }

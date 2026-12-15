@@ -80,7 +80,10 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_currentIndex == 1 && hasMore != _hasMoreJobsContentBelow) {
       _updateScrollState(hasMoreJobs: hasMore);
     }
-    if (_currentIndex == 3) {
+    final homeState = context.read<HomeCubit>().state;
+    final profileIndex =
+        !homeState.isLegalConsultant && homeState.isPharmacist ? 4 : 3;
+    if (_currentIndex == profileIndex) {
       if (!_isBottomNavigationBarVisible) {
         _updateScrollState(showNavigationBar: true);
       }
@@ -119,9 +122,11 @@ class _HomeScreenState extends State<HomeScreen> {
     BuildContext context,
     int index, {
     required bool isPharmacyOwner,
+    required bool isPharmacist,
     required bool isLegalConsultant,
   }) {
     final l10n = context.l10n;
+    final hasPharmacistConsultations = !isLegalConsultant && isPharmacist;
     return switch (index) {
       0 => l10n.homeTitle,
       1 =>
@@ -133,10 +138,16 @@ class _HomeScreenState extends State<HomeScreen> {
       2 =>
         isLegalConsultant
             ? l10n.legalConsultantMyProposalsTab
+            : hasPharmacistConsultations
+            ? l10n.applicationsMyTitle
             : isPharmacyOwner
             ? l10n.legalOwnerMyRequests
             : l10n.applicationsMyTitle,
-      3 => l10n.navProfile,
+      3 =>
+        hasPharmacistConsultations
+            ? l10n.legalOwnerMyRequests
+            : l10n.navProfile,
+      4 => l10n.navProfile,
       _ => l10n.homeTitle,
     };
   }
@@ -206,6 +217,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     context,
                     _currentIndex,
                     isPharmacyOwner: state.isPharmacyOwner,
+                    isPharmacist: state.isPharmacist,
                     isLegalConsultant: state.isLegalConsultant,
                   ),
                 ),

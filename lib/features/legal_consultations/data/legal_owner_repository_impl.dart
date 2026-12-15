@@ -320,6 +320,7 @@ class LegalOwnerRepositoryImpl implements LegalOwnerRepository {
       'forbidden',
       'profile_missing',
       'wrong_role',
+      'not_verified',
       'no_verified_pharmacy',
       'pharmacy_required',
       'pharmacy_not_found',

@@ -54,6 +54,16 @@ class _AdminQueueScreenState extends State<AdminQueueScreen> {
         title: Text(l10n.adminQueueTitle),
         actions: [
           IconButton(
+            tooltip: l10n.adminLegalTitle,
+            onPressed: () => context.push(AppRoutes.adminLegalConsultations),
+            icon: const Icon(Icons.balance_outlined),
+          ),
+          IconButton(
+            tooltip: l10n.careerAdminTitle,
+            onPressed: () => context.push(AppRoutes.adminCareerConsultations),
+            icon: const Icon(Icons.support_agent_outlined),
+          ),
+          IconButton(
             tooltip: l10n.urgentAdminTitle,
             onPressed: () => context.push(AppRoutes.adminUrgentPayments),
             icon: const Icon(Icons.payments_outlined),

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:medarkan/core/config/trial_mode_config.dart';
 import 'package:medarkan/core/l10n/l10n.dart';
 import 'package:medarkan/core/router/app_routes.dart';
 import 'package:medarkan/core/theme/app_spacing.dart';
 import 'package:medarkan/features/applications/domain/entities/application_entities.dart';
 
-class ApplicationQuotaCard extends StatelessWidget {
+class ApplicationQuotaCard extends StatefulWidget {
   const ApplicationQuotaCard({
     this.entitlements,
     this.errorCode,
@@ -18,8 +19,30 @@ class ApplicationQuotaCard extends StatelessWidget {
   final bool openPlansOnTap;
 
   @override
-  Widget build(BuildContext context) {
-    final quota = entitlements;
+  State<ApplicationQuotaCard> createState() => _ApplicationQuotaCardState();
+}
+
+class _ApplicationQuotaCardState extends State<ApplicationQuotaCard> {
+  late final Future<bool> _trialModeEnabled;
+
+  @override
+  void initState() {
+    super.initState();
+    _trialModeEnabled = TrialModeConfig.isEnabled();
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<bool>(
+    future: _trialModeEnabled,
+    builder: (context, snapshot) {
+      if (snapshot.data == true) return const SizedBox.shrink();
+      return _buildCard(context);
+    },
+  );
+
+  Widget _buildCard(BuildContext context) {
+    final quota = widget.entitlements;
+    final openPlansOnTap = widget.openPlansOnTap;
     final theme = Theme.of(context);
     return Card(
       elevation: 0,

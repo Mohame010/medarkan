@@ -9,6 +9,7 @@ String legalConsultationError(
   'profile_missing' => l10n.legalErrorProfileMissing,
   'wrong_role' => l10n.legalErrorWrongRole,
   'not_verified' => l10n.legalServiceNotVerified,
+  'pharmacy_required' || 'no_verified_pharmacy' => l10n.legalOwnerSelectPharmacy,
   'credential_expired' => l10n.legalServiceCredentialExpired,
   'consultant_suspended' => l10n.legalServiceSuspended,
   'unknown_reference' || 'invalid_filter' => l10n.legalErrorUnknownReference,
@@ -19,7 +20,10 @@ String legalConsultationError(
   'invalid_proposal' => l10n.legalServiceInvalidProposal,
   'already_proposed' => l10n.legalServiceAlreadyProposed,
   'cannot_propose_own' => l10n.legalServiceCannotProposeOwn,
-  'proposal_limit_reached' => l10n.legalServiceProposalLimit,
+  'proposal_limit_reached' ||
+  'too_many_requests_today' ||
+  'too_many_open_requests' ||
+  'too_many_direct_inquiries' ||
   'quota_exhausted' => l10n.legalServiceQuotaExhausted,
   'consent_required' => l10n.legalErrorConsentRequired,
   'proposal_not_found' => l10n.legalServiceProposalNotFound,
@@ -28,6 +32,8 @@ String legalConsultationError(
   'invalid_bio' => l10n.legalErrorInvalidBio,
   'invalid_rate' => l10n.legalErrorInvalidRate,
   'contact_phone_required' || 'invalid_phone' => l10n.validationPhoneInvalid,
+  'already_reviewed' => l10n.legalErrorAlreadyReviewed,
+  'review_not_allowed' => l10n.legalErrorReviewNotAllowed,
   _ => l10n.unexpectedError,
 };
 
@@ -41,5 +47,7 @@ String legalSpecialtyName(AppLocalizations l10n, String code) => switch (code) {
   'commercial_disputes_compensation' => l10n.legalSpecialtyCommercialDisputes,
   'drug_law_criminal' => l10n.legalSpecialtyDrugLaw,
   'general_civil' => l10n.legalSpecialtyGeneralCivil,
+  'cv_writing' => l10n.legalSpecialtyCvWriting,
+  'career_advice' => l10n.legalSpecialtyCareerAdvice,
   _ => l10n.legalSpecialtyOther,
 };

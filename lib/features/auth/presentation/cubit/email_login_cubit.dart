@@ -1,53 +1,47 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medarkan/core/error/failures.dart';
-import 'package:medarkan/features/auth/domain/usecases/send_email_otp_use_case.dart';
+import 'package:medarkan/core/utils/password_policy.dart';
 import 'package:medarkan/features/auth/domain/repositories/auth_repository.dart';
 import 'package:medarkan/features/auth/presentation/cubit/email_login_state.dart';
 
 class EmailLoginCubit extends Cubit<EmailLoginState> {
-  EmailLoginCubit({
-    required SendEmailOtpUseCase sendEmailOtpUseCase,
-    AuthRepository? authRepository,
-  })
-    : _sendEmailOtpUseCase = sendEmailOtpUseCase,
-      _authRepository = authRepository,
+  EmailLoginCubit({required AuthRepository authRepository})
+    : _authRepository = authRepository,
       super(const EmailLoginInitial());
 
-  final SendEmailOtpUseCase _sendEmailOtpUseCase;
-  final AuthRepository? _authRepository;
+  final AuthRepository _authRepository;
   static final RegExp _emailRegex = RegExp(
     r'^[\w\.\-]+@([\w\-]+\.)+[a-zA-Z]{2,}$',
   );
 
-  Future<void> submitEmail(String rawEmail) async {
+  Future<void> submitEmail(String rawEmail, String password) async {
     final trimmed = rawEmail.trim();
     if (!_emailRegex.hasMatch(trimmed)) {
       emit(const EmailLoginFailure(InvalidEmailFailure()));
       return;
     }
+    if (!PasswordPolicy.isValid(password)) {
+      emit(
+        const EmailLoginFailure(
+          AuthFailure(
+            message: 'Invalid credentials',
+            code: 'invalid_credentials',
+          ),
+        ),
+      );
+      return;
+    }
 
     emit(const EmailLoginLoading());
 
-    if (_authRepository != null) {
-      final registered = await _authRepository.isEmailRegistered(
-        email: trimmed,
-      );
-      if (isClosed) return;
-      if (registered.isFailure) {
-        emit(EmailLoginFailure(registered.failureOrNull!));
-        return;
-      }
-      if (!(registered.dataOrNull ?? false)) {
-        emit(const EmailLoginFailure(AccountNotFoundFailure()));
-        return;
-      }
-    }
-
-    final result = await _sendEmailOtpUseCase(email: trimmed);
+    final result = await _authRepository.signInWithPassword(
+      identifier: trimmed,
+      password: password,
+    );
     if (isClosed) return;
 
     if (result.isSuccess) {
-      emit(EmailLoginSuccess(trimmed));
+      emit(const EmailLoginSuccess());
     } else {
       emit(EmailLoginFailure(result.failureOrNull!));
     }

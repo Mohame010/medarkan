@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medarkan/core/di/injection_container.dart';
+import 'package:medarkan/core/error/api_result.dart';
 import 'package:medarkan/core/l10n/l10n.dart';
 import 'package:medarkan/core/router/app_redirect.dart';
 import 'package:medarkan/core/router/app_routes.dart';
@@ -29,6 +30,8 @@ import 'package:medarkan/features/home/presentation/screens/home_screen.dart';
 import 'package:medarkan/features/privacy/presentation/screens/privacy_policy_screen.dart';
 import 'package:medarkan/features/plans/presentation/cubit/plans_cubit.dart';
 import 'package:medarkan/features/plans/presentation/screens/plans_screen.dart';
+import 'package:medarkan/features/career_consultations/presentation/cubit/career_consultations_cubit.dart';
+import 'package:medarkan/features/career_consultations/presentation/screens/career_consultations_screen.dart';
 import 'package:medarkan/features/jobs/presentation/cubit/job_details_cubit.dart';
 import 'package:medarkan/features/jobs/presentation/cubit/job_form_cubit.dart';
 import 'package:medarkan/features/jobs/presentation/cubit/job_list_cubit.dart';
@@ -61,6 +64,7 @@ import 'package:medarkan/features/verification/presentation/widgets/verification
 import 'package:medarkan/features/verification/domain/entities/verification_document_type.dart';
 import 'package:medarkan/features/verification/presentation/screens/verification_flow_screen.dart';
 import 'package:medarkan/features/verification/presentation/cubit/verification_status_cubit.dart';
+import 'package:medarkan/features/admin_review/presentation/cubit/admin_legal_consultations_cubit.dart';
 import 'package:medarkan/features/admin_review/presentation/cubit/admin_entry_cubit.dart';
 import 'package:medarkan/features/admin_review/presentation/cubit/admin_gate_cubit.dart';
 import 'package:medarkan/features/admin_review/presentation/cubit/admin_mfa_cubit.dart';
@@ -69,6 +73,7 @@ import 'package:medarkan/features/admin_review/presentation/cubit/admin_review_c
 import 'package:medarkan/features/admin_review/presentation/cubit/admin_pharmacy_queue_cubit.dart';
 import 'package:medarkan/features/admin_review/presentation/cubit/admin_pharmacy_review_cubit.dart';
 import 'package:medarkan/features/admin_review/domain/entities/admin_review_kind_descriptor.dart';
+import 'package:medarkan/features/admin_review/presentation/screens/admin_legal_consultations_screen.dart';
 import 'package:medarkan/features/admin_review/presentation/screens/admin_gate_shell.dart';
 import 'package:medarkan/features/admin_review/presentation/screens/admin_mfa_screen.dart';
 import 'package:medarkan/features/admin_review/presentation/screens/admin_queue_screen.dart';
@@ -95,6 +100,7 @@ import 'package:medarkan/features/urgent/presentation/cubit/urgent_responses_cub
 import 'package:medarkan/features/urgent/presentation/screens/urgent_admin_screen.dart';
 import 'package:medarkan/features/urgent/presentation/screens/urgent_owner_screen.dart';
 import 'package:medarkan/features/urgent/presentation/screens/urgent_requests_screen.dart';
+import 'package:medarkan/features/urgent/presentation/screens/urgent_owner_applicants_screen.dart';
 import 'package:medarkan/features/urgent/presentation/screens/urgent_responses_screen.dart';
 import 'package:medarkan/features/legal_consultations/presentation/cubit/legal_consultant_cubits.dart';
 import 'package:medarkan/features/legal_consultations/domain/entities/legal_consultant_entities.dart';
@@ -108,6 +114,7 @@ import 'package:medarkan/features/legal_consultations/presentation/utils/legal_o
 import 'package:medarkan/features/legal_consultations/presentation/screens/legal_owner_create_request_screen.dart';
 import 'package:medarkan/features/legal_consultations/presentation/screens/legal_owner_requests_screen.dart';
 import 'package:medarkan/features/legal_consultations/presentation/screens/legal_owner_request_details_screen.dart';
+import 'package:medarkan/features/legal_consultations/presentation/screens/legal_owner_review_screen.dart';
 import 'package:medarkan/features/legal_consultations/presentation/screens/legal_directory_screen.dart';
 import 'package:medarkan/features/legal_consultations/presentation/screens/legal_directory_consultant_screen.dart';
 import 'package:medarkan/features/legal_consultations/domain/repositories/legal_owner_repository.dart';
@@ -287,7 +294,8 @@ abstract final class AppRouter {
                   final cubit = sl<LegalOwnerRequestListCubit>();
                   final auth = ctx.read<AuthCubit>().state;
                   if (auth is Authenticated &&
-                      auth.roles.contains('pharmacy_owner')) {
+                      (auth.roles.contains('pharmacy_owner') ||
+                          auth.roles.contains('pharmacist'))) {
                     cubit.load();
                   }
                   return cubit;
@@ -348,6 +356,17 @@ abstract final class AppRouter {
             final id = state.pathParameters['requestId']!;
             final holder = sl<LegalOwnerMemoryHolder>();
             return _LegalOwnerRequestRoute(id: id, holder: holder);
+          },
+        ),
+        GoRoute(
+          path: AppRoutes.legalOwnerReview,
+          redirect: (_, s) => isValidJobRouteId(s.pathParameters['requestId'])
+              ? null
+              : AppRoutes.legalOwnerRequests,
+          builder: (context, state) {
+            final id = state.pathParameters['requestId']!;
+            final holder = sl<LegalOwnerMemoryHolder>();
+            return _LegalOwnerReviewRoute(id: id, holder: holder);
           },
         ),
         GoRoute(
@@ -453,6 +472,19 @@ abstract final class AppRouter {
               ),
             ),
             GoRoute(
+              path: AppRoutes.careerConsultations,
+              builder: (_, state) => BlocProvider(
+                create: (_) =>
+                    sl<CareerConsultationsCubit>(param1: false)..load(),
+                child: CareerConsultationsScreen(
+                  admin: false,
+                  ratingId: isValidUuid(state.uri.queryParameters['rate'] ?? '')
+                      ? state.uri.queryParameters['rate']
+                      : null,
+                ),
+              ),
+            ),
+            GoRoute(
               path: AppRoutes.savedJobs,
               builder: (_, __) => const SavedJobsScreen(),
             ),
@@ -526,6 +558,15 @@ abstract final class AppRouter {
               builder: (_, __) => BlocProvider(
                 create: (_) => sl<UrgentOwnerCubit>(),
                 child: const UrgentOwnerScreen(),
+              ),
+            ),
+            GoRoute(
+              path: AppRoutes.urgentOwnerApplicants,
+              builder: (_, state) => BlocProvider(
+                create: (_) => sl<UrgentOwnerCubit>(),
+                child: UrgentOwnerApplicantsScreen(
+                  requestId: state.pathParameters['requestId']!,
+                ),
               ),
             ),
             GoRoute(
@@ -669,6 +710,14 @@ abstract final class AppRouter {
                 child: const AdminMfaScreen(),
               ),
             ),
+            GoRoute(
+              path: AppRoutes.adminCareerConsultations,
+              builder: (_, __) => BlocProvider(
+                create: (_) =>
+                    sl<CareerConsultationsCubit>(param1: true)..load(),
+                child: const CareerConsultationsScreen(admin: true),
+              ),
+            ),
             ShellRoute(
               builder: (_, __, child) => BlocProvider(
                 create: (_) => sl<AdminPharmacyQueueCubit>(),
@@ -745,6 +794,13 @@ abstract final class AppRouter {
               builder: (_, __) => BlocProvider(
                 create: (_) => sl<UrgentAdminCubit>(),
                 child: const UrgentAdminScreen(),
+              ),
+            ),
+            GoRoute(
+              path: AppRoutes.adminLegalConsultations,
+              builder: (_, __) => BlocProvider(
+                create: (_) => sl<AdminLegalConsultationsCubit>()..load(),
+                child: const AdminLegalConsultationsScreen(),
               ),
             ),
           ],
@@ -826,8 +882,13 @@ class _LegalOwnerCreateRouteState extends State<_LegalOwnerCreateRoute> {
     })
   >
   _loadLookups() async {
+    final auth = context.read<AuthCubit>().state;
+    final isOwner =
+        auth is Authenticated && auth.roles.contains('pharmacy_owner');
     final specialtiesFuture = sl<GetLegalSpecialtiesUseCase>()();
-    final pharmaciesFuture = sl<ListMyPharmaciesUseCase>()();
+    final pharmaciesFuture = isOwner
+        ? sl<ListMyPharmaciesUseCase>()()
+        : Future.value(const ApiResult.success(<Pharmacy>[]));
     final specialties = await specialtiesFuture;
     final pharmacies = await pharmaciesFuture;
     if (specialties.isFailure || pharmacies.isFailure) {
@@ -885,6 +946,9 @@ class _LegalOwnerCreateRouteState extends State<_LegalOwnerCreateRoute> {
               ),
             );
           }
+          final auth = context.read<AuthCubit>().state;
+          final allowNoPharmacy =
+              auth is Authenticated && auth.roles.contains('pharmacist');
           return BlocProvider(
             create: (_) => sl<LegalRequestDraftCubit>(param1: widget.holder),
             child: LegalOwnerCreateRequestScreen(
@@ -892,6 +956,7 @@ class _LegalOwnerCreateRouteState extends State<_LegalOwnerCreateRoute> {
               specialties: lookups.specialties,
               pharmacies: lookups.pharmacies,
               targetConsultantId: widget.target,
+              allowNoPharmacy: allowNoPharmacy,
             ),
           );
         },
@@ -921,6 +986,31 @@ class _LegalOwnerRequestRouteState extends State<_LegalOwnerRequestRoute> {
       param2: widget.holder,
     )..load(),
     child: LegalOwnerRequestDetailsScreen(holder: widget.holder),
+  );
+}
+
+class _LegalOwnerReviewRoute extends StatefulWidget {
+  const _LegalOwnerReviewRoute({required this.id, required this.holder});
+  final String id;
+  final LegalOwnerMemoryHolder holder;
+  @override
+  State<_LegalOwnerReviewRoute> createState() => _LegalOwnerReviewRouteState();
+}
+
+class _LegalOwnerReviewRouteState extends State<_LegalOwnerReviewRoute> {
+  @override
+  void dispose() {
+    widget.holder.clear();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => sl<LegalOwnerRequestDetailsCubit>(
+      param1: widget.id,
+      param2: widget.holder,
+    )..load(),
+    child: const LegalOwnerReviewScreen(),
   );
 }
 

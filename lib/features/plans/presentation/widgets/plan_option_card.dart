@@ -81,6 +81,13 @@ class PlanOptionCard extends StatelessWidget {
                 icon: Icons.gavel_outlined,
                 label: l10n.planProposalsFeature(plan.proposalsIncluded),
               ),
+            if (plan.legalConsultationsIncluded > 0)
+              PlanFeatureRow(
+                icon: Icons.support_agent_outlined,
+                label: l10n.planConsultationsFeature(
+                  plan.legalConsultationsIncluded,
+                ),
+              ),
             const SizedBox(height: AppSpacing.sm),
             FilledButton(
               onPressed: isLoading ? null : onSelect,

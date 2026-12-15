@@ -39,6 +39,7 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
     required String jobId,
     required bool consentShare,
     String? contactPhone,
+    String? cvUrl,
     List<JobQuestionAnswer> answers = const [],
   }) async {
     if (!isUuid(jobId)) return _known('job_not_found');
@@ -49,6 +50,7 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
           'p_job_id': jobId,
           'p_consent_share': consentShare,
           'p_contact_phone': _nullIfBlank(contactPhone),
+          'p_cv_url': _nullIfBlank(cvUrl),
           'p_answers': [
             for (final answer in answers)
               {
@@ -76,6 +78,20 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
       return const ApiResult.success(null);
     } catch (error, stackTrace) {
       return _failure('Withdrawing application failed', error, stackTrace);
+    }
+  }
+
+  @override
+  Future<ApiResult<String?>> getOwnerCv(String applicationId) async {
+    if (!isUuid(applicationId)) return _known('application_not_found');
+    try {
+      final cv = await _client.rpc<String?>(
+        'get_owner_application_cv',
+        params: {'p_application_id': applicationId},
+      );
+      return ApiResult.success(cv);
+    } catch (error, stackTrace) {
+      return _failure('Loading applicant CV failed', error, stackTrace);
     }
   }
 

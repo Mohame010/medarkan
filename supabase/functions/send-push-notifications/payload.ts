@@ -19,6 +19,8 @@ export const EVENT_TYPES = [
   'legal_request_cancelled',
   'legal_request_expired',
   'legal_review_received',
+  'legal_request_completed',
+  'career_consultation_completed',
 ] as const;
 
 export type EventType = typeof EVENT_TYPES[number];
@@ -59,6 +61,8 @@ export function parseDelivery(value: unknown): Delivery | null {
   if (typeof eventType !== 'string' || !EVENT_TYPES.includes(eventType as EventType)) return null;
   const allowed = eventType.startsWith('urgent_') || eventType.startsWith('legal_')
     ? new Set(['request_id'])
+    : eventType === 'career_consultation_completed'
+    ? new Set<string>()
     : eventType === 'new_application'
     ? new Set(['job_id'])
     : eventType === 'application_status_changed'
@@ -121,6 +125,8 @@ function copy(locale: 'ar' | 'en', type: EventType,
     legal_request_cancelled: ['أُلغي طلب الاستشارة', 'تم إلغاء طلب الاستشارة القانونية المحدد.'],
     legal_request_expired: ['انتهى طلب الاستشارة', 'انتهت مدة أحد طلبات الاستشارة القانونية.'],
     legal_review_received: ['تقييم قانوني جديد', 'تلقيت تقييمًا جديدًا بعد استشارة قانونية مكتملة.'],
+    legal_request_completed: ['اكتملت الاستشارة', 'تم إنهاء الاستشارة. اضغط هنا لتقييم الخدمة.'],
+    career_consultation_completed: ['اكتملت الاستشارة المهنية', 'يمكنك الآن تقييم الخدمة من داخل التطبيق.'],
   } as const;
   const en = {
     new_application: ['New application', 'You have a new application for one of your jobs.'],
@@ -145,6 +151,8 @@ function copy(locale: 'ar' | 'en', type: EventType,
     legal_request_cancelled: ['Legal request cancelled', 'The selected legal consultation request was cancelled.'],
     legal_request_expired: ['Legal request expired', 'One of your legal consultation requests has expired.'],
     legal_review_received: ['New legal review', 'You received a new review after a completed legal consultation.'],
+    legal_request_completed: ['Consultation completed', 'Your consultation is complete. Tap here to rate the service.'],
+    career_consultation_completed: ['Career consultation completed', 'You can now rate the service in the app.'],
   } as const;
   const [title, body] = (locale === 'ar' ? ar : en)[type];
   return { title, body };

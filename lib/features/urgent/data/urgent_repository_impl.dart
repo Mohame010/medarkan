@@ -289,23 +289,47 @@ class UrgentRepositoryImpl implements UrgentRepository {
     try {
       return ApiResult.success(await action());
     } on Failure catch (failure) {
+      AppLogger.warning(
+        'Urgent service failure: code=${failure.code} message=${failure.message}',
+        tag: 'UrgentRepository',
+      );
       return ApiResult.failure(failure);
-    } on SocketException {
+    } on SocketException catch (error, stackTrace) {
+      AppLogger.warning(
+        'Urgent service network error',
+        tag: 'UrgentRepository',
+        error: error,
+        stackTrace: stackTrace,
+      );
       return const ApiResult.failure(NetworkFailure(code: 'offline'));
-    } on PostgrestException catch (error) {
+    } on PostgrestException catch (error, stackTrace) {
+      AppLogger.error(
+        'Urgent RPC PostgrestException: code=${error.code} '
+        'message=${error.message} details=${error.details} hint=${error.hint}',
+        tag: 'UrgentRepository',
+        error: error,
+        stackTrace: stackTrace,
+      );
       return ApiResult.failure(
         ServerFailure(
-          message: 'Urgent service request failed',
+          message: error.message.isNotEmpty
+              ? '${error.message}'
+                    '${error.details != null ? ' (${error.details})' : ''}'
+                    '${error.hint != null ? ' [hint: ${error.hint}]' : ''}'
+              : 'Urgent service request failed',
           code: _code(error.message),
         ),
       );
     } catch (error, stackTrace) {
       AppLogger.error(
         'Urgent service request failed',
+        tag: 'UrgentRepository',
         error: error,
         stackTrace: stackTrace,
       );
-      return const ApiResult.failure(UnknownFailure(code: 'unknown'));
+      return ApiResult.failure(
+        UnknownFailure(code: 'unknown', message: error.toString()),
+      );
     }
   }
 

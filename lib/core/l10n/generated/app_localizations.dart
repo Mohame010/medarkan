@@ -263,7 +263,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneLoginSubtitle.
   ///
   /// In ar, this message translates to:
-  /// **'أدخل رقم هاتفك المحمول المصري لاستلام رمز التحقق'**
+  /// **'أدخل رقم هاتفك المحمول المصري وكلمة السر لتسجيل الدخول'**
   String get phoneLoginSubtitle;
 
   /// No description provided for @phoneInputLabel.
@@ -305,7 +305,7 @@ abstract class AppLocalizations {
   /// No description provided for @emailLoginSubtitle.
   ///
   /// In ar, this message translates to:
-  /// **'أدخل بريدك الإلكتروني لاستلام رمز التحقق'**
+  /// **'أدخل بريدك الإلكتروني وكلمة السر لتسجيل الدخول'**
   String get emailLoginSubtitle;
 
   /// No description provided for @emailInputLabel.
@@ -4280,6 +4280,276 @@ abstract class AppLocalizations {
   /// **'رقم التواصل'**
   String get applicationsPhoneLabel;
 
+  /// No description provided for @applicationsCvLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط السيرة الذاتية (اختياري)'**
+  String get applicationsCvLabel;
+
+  /// No description provided for @applicationsCvDriveHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف رابط السيرة الذاتية من Google Drive مع إتاحة العرض لمن لديه الرابط.'**
+  String get applicationsCvDriveHint;
+
+  /// No description provided for @applicationsCvInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رابط ملف Google Drive صحيحًا وآمنًا.'**
+  String get applicationsCvInvalid;
+
+  /// No description provided for @applicationsCvOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض السيرة الذاتية'**
+  String get applicationsCvOpen;
+
+  /// No description provided for @applicationsCvUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر فتح السيرة الذاتية. حاول مرة أخرى.'**
+  String get applicationsCvUnavailable;
+
+  /// No description provided for @careerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستشارات المهنية'**
+  String get careerTitle;
+
+  /// No description provided for @careerAdminTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات الاستشارات المهنية'**
+  String get careerAdminTitle;
+
+  /// No description provided for @careerCreate.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب استشارة مهنية'**
+  String get careerCreate;
+
+  /// No description provided for @careerEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طلبات استشارة حتى الآن.'**
+  String get careerEmpty;
+
+  /// No description provided for @careerQuotaExhausted.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت حصتك من الاستشارات. اختر باقة لطلب المزيد.'**
+  String get careerQuotaExhausted;
+
+  /// No description provided for @careerRequestFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تنفيذ الطلب. حاول مرة أخرى.'**
+  String get careerRequestFailed;
+
+  /// No description provided for @careerOwnerRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'صاحب صيدلية'**
+  String get careerOwnerRole;
+
+  /// No description provided for @careerPharmacistRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيدلي'**
+  String get careerPharmacistRole;
+
+  /// No description provided for @careerSubmitted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم وصول الاستشارة'**
+  String get careerSubmitted;
+
+  /// No description provided for @careerReceived.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استلامها'**
+  String get careerReceived;
+
+  /// No description provided for @careerCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الانتهاء'**
+  String get careerCompleted;
+
+  /// No description provided for @careerTeamMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسالة من فريق استشارات ميد أركان'**
+  String get careerTeamMessage;
+
+  /// No description provided for @careerByPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت بمكالمة هاتفية'**
+  String get careerByPhone;
+
+  /// No description provided for @careerByMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت برسالة داخل التطبيق'**
+  String get careerByMessage;
+
+  /// No description provided for @careerManage.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الاستشارة'**
+  String get careerManage;
+
+  /// No description provided for @careerRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم الاستشارة'**
+  String get careerRate;
+
+  /// No description provided for @careerRatePrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتملت استشارتك المهنية. قيّم الخدمة الآن.'**
+  String get careerRatePrompt;
+
+  /// No description provided for @careerRated.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييم: {stars} من 5'**
+  String careerRated(int stars);
+
+  /// No description provided for @careerRequestAs.
+  ///
+  /// In ar, this message translates to:
+  /// **'أطلب بصفتي'**
+  String get careerRequestAs;
+
+  /// No description provided for @careerSubject.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الاستشارة'**
+  String get careerSubject;
+
+  /// No description provided for @careerDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف الطلب'**
+  String get careerDescription;
+
+  /// No description provided for @careerInvalidText.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدم حروفًا وأرقامًا وعلامات ترقيم معتادة فقط، والتزم بالطول المحدد.'**
+  String get careerInvalidText;
+
+  /// No description provided for @careerSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get careerSend;
+
+  /// No description provided for @careerCompletionMethod.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة تقديم الاستشارة'**
+  String get careerCompletionMethod;
+
+  /// No description provided for @careerMarkReceived.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الاستلام'**
+  String get careerMarkReceived;
+
+  /// No description provided for @careerMarkCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد كمكتملة'**
+  String get careerMarkCompleted;
+
+  /// No description provided for @careerReviewOptional.
+  ///
+  /// In ar, this message translates to:
+  /// **'رأيك في الخدمة (اختياري، حتى 500 حرف)'**
+  String get careerReviewOptional;
+
+  /// No description provided for @careerInvalidReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر عدد النجوم واكتب رأيًا بحروف وعلامات معتادة.'**
+  String get careerInvalidReview;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة السر'**
+  String get passwordLabel;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كلمة السر'**
+  String get passwordHint;
+
+  /// No description provided for @passwordCreateHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'8 أحرف على الأقل'**
+  String get passwordCreateHint;
+
+  /// No description provided for @passwordConfirmLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد كلمة السر'**
+  String get passwordConfirmLabel;
+
+  /// No description provided for @passwordConfirmHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد إدخال كلمة السر'**
+  String get passwordConfirmHint;
+
+  /// No description provided for @passwordShowTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار كلمة السر'**
+  String get passwordShowTooltip;
+
+  /// No description provided for @passwordHideTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء كلمة السر'**
+  String get passwordHideTooltip;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إدخال كلمة السر'**
+  String get passwordRequired;
+
+  /// No description provided for @passwordInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة السر يجب أن تكون من 8 إلى 72 حرفًا بدون رموز تحكم.'**
+  String get passwordInvalid;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكد أن كلمتي السر متطابقتان.'**
+  String get passwordMismatch;
+
+  /// No description provided for @passwordLogin.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول بكلمة السر'**
+  String get passwordLogin;
+
+  /// No description provided for @passwordCredentialsInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف أو البريد الإلكتروني أو كلمة السر غير صحيحة.'**
+  String get passwordCredentialsInvalid;
+
   /// No description provided for @applicationsPhoneHelper.
   ///
   /// In ar, this message translates to:
@@ -5371,6 +5641,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'طلباتي العاجلة'**
   String get urgentMyRequests;
+
+  /// No description provided for @urgentOwnerApplicantsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتقدمون للطلبات العاجلة'**
+  String get urgentOwnerApplicantsTitle;
+
+  /// No description provided for @urgentOwnerApplicantsShowMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المزيد'**
+  String get urgentOwnerApplicantsShowMore;
+
+  /// No description provided for @urgentOwnerApplicantsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتقدم أي صيدلي لهذا الطلب بعد.'**
+  String get urgentOwnerApplicantsEmpty;
 
   /// No description provided for @urgentSuccessfulRequests.
   ///
@@ -6695,7 +6983,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalServiceNotVerified.
   ///
   /// In ar, this message translates to:
-  /// **'وثّق هويتك النقابية أولًا.'**
+  /// **'يلزم توثيق الهوية أولًا.'**
   String get legalServiceNotVerified;
 
   /// No description provided for @legalServiceCredentialExpired.
@@ -6913,6 +7201,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المجال المدني العام'**
   String get legalSpecialtyGeneralCivil;
+
+  /// No description provided for @legalSpecialtyCvWriting.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمل سيرة ذاتية (CV)'**
+  String get legalSpecialtyCvWriting;
+
+  /// No description provided for @legalSpecialtyCareerAdvice.
+  ///
+  /// In ar, this message translates to:
+  /// **'نصيحة في الكارير'**
+  String get legalSpecialtyCareerAdvice;
 
   /// No description provided for @legalSpecialtyOther.
   ///
@@ -7730,6 +8030,18 @@ abstract class AppLocalizations {
   /// **'{count} عرض استشارة'**
   String planProposalsFeature(int count);
 
+  /// No description provided for @planConsultationsFeature.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} استشارة مهنية'**
+  String planConsultationsFeature(int count);
+
+  /// No description provided for @planConsultationsUsage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستشارات المهنية: {used} من {limit}'**
+  String planConsultationsUsage(int used, int limit);
+
   /// No description provided for @planRemainingApplications.
   ///
   /// In ar, this message translates to:
@@ -7963,6 +8275,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اطّلع على طريقة حماية بياناتك داخل التطبيق'**
   String get privacyPolicySubtitle;
+
+  /// No description provided for @legalErrorAlreadyReviewed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال تقييمك لهذه الاستشارة مسبقًا.'**
+  String get legalErrorAlreadyReviewed;
+
+  /// No description provided for @legalErrorReviewNotAllowed.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكن التقييم بعد إكمال الاستشارة فقط.'**
+  String get legalErrorReviewNotAllowed;
+
+  /// No description provided for @adminLegalTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستشارات القانونية'**
+  String get adminLegalTitle;
+
+  /// No description provided for @adminLegalRequesterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات طالب الاستشارة'**
+  String get adminLegalRequesterTitle;
+
+  /// No description provided for @adminLegalAcceptAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول الاستشارة'**
+  String get adminLegalAcceptAction;
+
+  /// No description provided for @adminLegalCompleteAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء الاستشارة'**
+  String get adminLegalCompleteAction;
+
+  /// No description provided for @adminLegalCompleteConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تم التواصل مع طالب الاستشارة وإنهاء الاستشارة؟ سيتم إرسال إشعار تقييم له.'**
+  String get adminLegalCompleteConfirm;
+
+  /// No description provided for @adminLegalAcceptedSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم قبول الاستشارة.'**
+  String get adminLegalAcceptedSuccess;
+
+  /// No description provided for @adminLegalCompletedSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنهاء الاستشارة وإرسال طلب التقييم.'**
+  String get adminLegalCompletedSuccess;
+
+  /// No description provided for @adminLegalEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد استشارات'**
+  String get adminLegalEmptyTitle;
+
+  /// No description provided for @adminLegalEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستظهر طلبات الاستشارات المنشورة هنا.'**
+  String get adminLegalEmptyBody;
+
+  /// No description provided for @adminLegalStatusAccepted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقبولة'**
+  String get adminLegalStatusAccepted;
+
+  /// No description provided for @adminLegalRatingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم طالب الاستشارة'**
+  String get adminLegalRatingTitle;
+
+  /// No description provided for @legalOwnerFilterAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get legalOwnerFilterAll;
+
+  /// No description provided for @legalOwnerReviewSubmitted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال تقييمك بنجاح.'**
+  String get legalOwnerReviewSubmitted;
 }
 
 class _AppLocalizationsDelegate

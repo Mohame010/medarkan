@@ -10,7 +10,7 @@ import 'package:medarkan/features/urgent/presentation/cubit/urgent_list_cubit.da
 import 'package:medarkan/features/urgent/presentation/widgets/urgent_home_strip_skeleton.dart';
 import 'package:medarkan/features/urgent/presentation/widgets/urgent_request_card.dart';
 
-const _homeCardHeight = 325.0;
+const _homeCardHeight = 255.0;
 
 class UrgentHomeStrip extends StatefulWidget {
   const UrgentHomeStrip({super.key});

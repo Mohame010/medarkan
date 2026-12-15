@@ -3,6 +3,10 @@ import 'package:medarkan/core/utils/app_logger.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 abstract interface class AuthRemoteDataSource {
+  Future<(bool, bool)> otpAvailability();
+  Future<User> signInWithPassword(String identifier, String password);
+  Future<void> updatePassword(String password);
+  Future<User> createWithoutOtp(String phone, String password, String? email);
   Future<void> sendPhoneOtp(
     String phone, {
     required bool shouldCreateUser,
@@ -29,6 +33,74 @@ class SupabaseAuthRemoteDataSource implements AuthRemoteDataSource {
 
   final SupabaseClient _client;
   final OtpRequestLimiter _otpRequestLimiter;
+
+  @override
+  Future<(bool, bool)> otpAvailability() async {
+    final rows = await _client
+        .from('app_config')
+        .select('key,value_en')
+        .inFilter('key', ['otp_whatsapp_enabled', 'otp_email_enabled']);
+    final values = {
+      for (final row in rows) row['key'] as String: row['value_en'] == 'true',
+    };
+    return (
+      values['otp_whatsapp_enabled'] ?? true,
+      values['otp_email_enabled'] ?? true,
+    );
+  }
+
+  @override
+  Future<User> signInWithPassword(String identifier, String password) async {
+    final response = identifier.contains('@')
+        ? await _client.auth.signInWithPassword(
+            email: identifier.trim().toLowerCase(),
+            password: password,
+          )
+        : await _client.auth.signInWithPassword(
+            phone: identifier.trim(),
+            password: password,
+          );
+    final user = response.user;
+    if (user == null) throw const AuthException('Invalid credentials');
+    return user;
+  }
+
+  @override
+  Future<void> updatePassword(String password) async {
+    await _client.auth.updateUser(UserAttributes(password: password));
+  }
+
+  @override
+  Future<User> createWithoutOtp(
+    String phone,
+    String password,
+    String? email,
+  ) async {
+    final response = await _client.functions.invoke(
+      'register-without-otp',
+      body: {'phone': phone, 'password': password, 'email': email},
+    );
+    if (response.status != 200 ||
+        response.data is! Map ||
+        (response.data as Map)['success'] != true) {
+      throw AuthException(
+        'Registration failed',
+        code: response.data is Map
+            ? (response.data as Map)['error']?.toString()
+            : 'registration_failed',
+      );
+    }
+    final token = (response.data as Map)['refresh_token'];
+    if (token is! String || token.isEmpty) {
+      throw const AuthException('Registration returned no session');
+    }
+    final authResponse = await _client.auth.setSession(token);
+    final user = authResponse.user;
+    if (user == null) {
+      throw const AuthException('Registration returned no user');
+    }
+    return user;
+  }
 
   @override
   Future<void> sendPhoneOtp(

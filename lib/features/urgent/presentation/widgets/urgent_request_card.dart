@@ -203,26 +203,26 @@ class UrgentRequestCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.xs,
-              children: [
-                UrgentCardPill(
-                  icon: Icons.payments_outlined,
-                  text: l10n.urgentInstantPayout,
-                ),
-                UrgentCardPill(
-                  icon: Icons.verified_user_outlined,
-                  text: l10n.urgentVerifiedInspection,
-                ),
-                UrgentCardPill(
-                  icon: Icons.schedule_outlined,
-                  text: l10n.urgentStartAtTime(time),
-                  highlighted: true,
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.md),
+            // Wrap(
+            //   spacing: AppSpacing.sm,
+            //   runSpacing: AppSpacing.xs,
+            //   children: [
+            //     UrgentCardPill(
+            //       icon: Icons.payments_outlined,
+            //       text: l10n.urgentInstantPayout,
+            //     ),
+            //     UrgentCardPill(
+            //       icon: Icons.verified_user_outlined,
+            //       text: l10n.urgentVerifiedInspection,
+            //     ),
+            //     UrgentCardPill(
+            //       icon: Icons.schedule_outlined,
+            //       text: l10n.urgentStartAtTime(time),
+            //       highlighted: true,
+            //     ),
+            //   ],
+            // ),
+            // const SizedBox(height: AppSpacing.md),
             SizedBox(
               height: 44,
               child: FilledButton.icon(
