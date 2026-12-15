@@ -2,7 +2,7 @@
 workflows:
   medarkan-testflight:
     name: Medarkan - Shorebird Release iOS
-    instance_type: mac_mini_m4
+    instance_type: mac_mini_m2
     max_build_duration: 90
 
     integrations:
